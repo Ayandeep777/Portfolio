@@ -184,7 +184,7 @@ export const RecruiterPanel: React.FC<RecruiterPanelProps> = ({ onClose, onEnter
                 gap: 12,
               }}
             >
-              {PORTFOLIO.projects.slice(0, 4).map((p) => (
+              {PORTFOLIO.projects.map((p) => (
                 <div
                   key={p.id}
                   style={{

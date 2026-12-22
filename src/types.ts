@@ -10,7 +10,7 @@ export type AppId =
 export interface ProjectItem {
   id: string;
   title: string;
-  category: 'Web Apps' | 'Creative Tech' | 'Tools' | 'Experiments';
+  category: 'AI & Analytics' | 'Creative Tech' | 'Web Apps' | 'Tools';
   year: string;
   tagline: string;
   description: string;

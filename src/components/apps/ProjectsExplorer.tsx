@@ -3,7 +3,7 @@ import { ArrowLeft, ExternalLink, Folder, FolderOpen, Github, Sparkles } from 'l
 import { PORTFOLIO } from '../../data/portfolioConfig';
 import { ProjectItem } from '../../types';
 
-const CATEGORIES = ['All', 'Web Apps', 'Creative Tech', 'Tools', 'Experiments'] as const;
+const CATEGORIES = ['All', 'AI & Analytics', 'Creative Tech', 'Web Apps', 'Tools'] as const;
 
 export const ProjectsExplorer: React.FC = () => {
   const [category, setCategory] = useState<(typeof CATEGORIES)[number]>('All');
@@ -180,7 +180,8 @@ export const ProjectsExplorer: React.FC = () => {
                     className="xp-btn primary"
                     style={{ textDecoration: 'none' }}
                   >
-                    <ExternalLink size={13} /> Live Demo
+                    <ExternalLink size={13} />{' '}
+                    {selected.liveUrl.includes('github.io') ? 'Open Live Site' : 'Open Public Link'}
                   </a>
                 )}
                 {selected.repoUrl && (
