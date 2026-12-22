@@ -20,9 +20,9 @@ export const PORTFOLIO = {
     role: 'MBA Candidate (IIM Jammu) · AI, Analytics & Interactive Web Builder',
     location: 'India',
     availability: 'Open to Internships, Analytics Roles & Collaborations',
-    email: 'ayandeep777@users.noreply.github.com',
+    email: 'ayandeepmaji@gmail.com',
     github: 'https://github.com/Ayandeep777',
-    linkedin: 'https://github.com/Ayandeep777',
+    linkedin: 'https://www.linkedin.com/in/ayandeep-maji/',
     website: 'https://ayandeep777.github.io/Portfolio/',
     summary:
       'I build data-driven AI pipelines, interactive management dashboards, and memorable 3D web experiences. Combining business analytics from IIM Jammu with hands-on Python, NLP, computer vision, and creative frontend engineering.',
