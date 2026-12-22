@@ -28,7 +28,7 @@ interface Hotspot {
 const HOTSPOTS: Hotspot[] = [
   {
     id: 'crt-monitor',
-    label: `CRT Monitor — Boot ${PORTFOLIO.owner.computerName}`,
+    label: 'CRT Monitor',
     ariaLabel: `Click to boot ${PORTFOLIO.owner.computerName} Windows XP desktop`,
     left: '40.3%',
     top: '47.6%',
@@ -38,7 +38,7 @@ const HOTSPOTS: Hotspot[] = [
   },
   {
     id: 'desk-lamp',
-    label: 'Desk Lamp — Toggle Light',
+    label: 'Desk Lamp',
     ariaLabel: 'Toggle warm desk lamp on or off',
     left: '19.0%',
     top: '37.0%',
@@ -48,7 +48,7 @@ const HOTSPOTS: Hotspot[] = [
   },
   {
     id: 'coffee-mug',
-    label: 'Hot Coffee — Late-Night Fuel',
+    label: 'Coffee Mug',
     ariaLabel: 'Inspect steaming coffee mug secret',
     left: '14.9%',
     top: '75.5%',
@@ -58,7 +58,7 @@ const HOTSPOTS: Hotspot[] = [
   },
   {
     id: 'boombox',
-    label: 'Cassette Boombox — Play Lo-Fi Synth',
+    label: 'Boombox',
     ariaLabel: 'Toggle cassette boombox lo-fi music',
     left: '65.5%',
     top: '54.0%',
@@ -68,7 +68,7 @@ const HOTSPOTS: Hotspot[] = [
   },
   {
     id: 'poster-0',
-    label: `Poster — ${PORTFOLIO.posters[0].title}`,
+    label: PORTFOLIO.posters[0].title,
     ariaLabel: `Open poster story: ${PORTFOLIO.posters[0].title}`,
     left: '30.6%',
     top: '13.0%',
@@ -79,7 +79,7 @@ const HOTSPOTS: Hotspot[] = [
   },
   {
     id: 'poster-1',
-    label: `Poster — ${PORTFOLIO.posters[1].title}`,
+    label: PORTFOLIO.posters[1].title,
     ariaLabel: `Open poster story: ${PORTFOLIO.posters[1].title}`,
     left: '44.1%',
     top: '13.0%',
@@ -90,7 +90,7 @@ const HOTSPOTS: Hotspot[] = [
   },
   {
     id: 'poster-2',
-    label: `Poster — ${PORTFOLIO.posters[2].title}`,
+    label: PORTFOLIO.posters[2].title,
     ariaLabel: `Open poster story: ${PORTFOLIO.posters[2].title}`,
     left: '57.6%',
     top: '13.0%',
@@ -101,7 +101,7 @@ const HOTSPOTS: Hotspot[] = [
   },
   {
     id: 'lanyard',
-    label: 'Conference Badge — Open Résumé',
+    label: 'Lanyard',
     ariaLabel: 'Open résumé from hanging lanyard badge',
     left: '91.2%',
     top: '20.5%',

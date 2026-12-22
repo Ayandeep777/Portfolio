@@ -286,26 +286,22 @@ button {
 .photo-hotspot {
   position: absolute;
   background: transparent;
-  border: 2px solid transparent;
-  border-radius: 10px;
+  border: none;
   cursor: pointer;
   padding: 0;
-  transition: border-color 0.18s ease, box-shadow 0.18s ease, background 0.18s ease;
-}
-
-.photo-hotspot:hover,
-.photo-hotspot:focus-visible {
-  border-color: rgba(251, 191, 36, 0.75);
-  background: rgba(251, 191, 36, 0.08);
-  box-shadow: 0 0 24px rgba(251, 191, 36, 0.32);
   outline: none;
 }
 
-.photo-hotspot.hotspot-monitor:hover,
-.photo-hotspot.hotspot-monitor:focus-visible {
-  border-color: rgba(96, 165, 250, 0.9);
-  background: rgba(59, 130, 246, 0.1);
-  box-shadow: 0 0 32px rgba(96, 165, 250, 0.45);
+.photo-hotspot:hover,
+.photo-hotspot.hotspot-monitor:hover {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+}
+
+.photo-hotspot:focus-visible {
+  outline: 2px dashed rgba(251, 191, 36, 0.85);
+  outline-offset: 2px;
 }
 
 .crt-boot-flash {
@@ -412,16 +408,16 @@ button {
   position: fixed;
   pointer-events: none;
   z-index: 30;
-  padding: 6px 11px;
-  border-radius: 8px;
-  background: rgba(10, 14, 30, 0.9);
-  border: 1px solid rgba(251, 191, 36, 0.45);
-  color: #fef3c7;
-  font-size: 12px;
-  font-weight: 600;
-  transform: translate(14px, 14px);
+  padding: 0;
+  background: transparent;
+  border: none;
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.2px;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.95), 0 0 12px rgba(0, 0, 0, 0.85);
+  transform: translate(12px, 12px);
   white-space: nowrap;
-  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
 }
 
 .secret-toast {

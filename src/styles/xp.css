@@ -23,14 +23,12 @@
   }
 }
 
-/* Photorealistic Bliss-inspired rolling green hills wallpaper */
+/* Classic Windows XP Bliss-style sky, clouds, and rolling green hills */
 .xp-wallpaper {
   position: absolute;
   inset: 0;
   bottom: 36px;
-  background-color: #1b6fe5;
-  background-size: cover;
-  background-position: center bottom;
+  background: linear-gradient(180deg, #1b6fe5 0%, #3b95f5 36%, #7cc4fa 62%, #d8f1ff 78%);
   overflow: hidden;
 }
 
