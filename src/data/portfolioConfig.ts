@@ -64,9 +64,9 @@ export const PORTFOLIO = {
       period: 'April 2025 – June 2025',
       location: 'India',
       bullets: [
-        'Architected and deployed a real-time Power BI sales analytics dashboard tracking outlet coverage, distributor execution, and field-team productivity across 500 retail outlets and 6 regions, actively adopted by 12 sales officers for daily territory reviews.',
-        'Automated recurring weekly and monthly performance reporting pipelines through structured KPI monitoring and standardised templates, eliminating manual consolidation and saving approximately 6 hours of team effort every week.',
-        'Conducted structured requirement-gathering interviews with cross-functional sales stakeholders, delivered hands-on user training across field and management hierarchies, and collaborated with Curate to uncover actionable multi-region performance insights.',
+        'Architected and deployed a real-time Power BI sales analytics dashboard tracking outlet coverage, distributor execution, and field-team productivity across 500 retail outlets in 6 regions, actively adopted by 12 sales officers for daily territory reviews, target pacing, and exception tracking.',
+        'Automated recurring weekly and monthly performance reporting pipelines through structured KPI monitoring, data cleaning, and standardised templates, eliminating repetitive manual consolidation across Excel sheets and saving approximately 6 hours of team effort every week.',
+        'Conducted requirement-gathering interviews with cross-functional sales stakeholders, delivered hands-on user training across field and management hierarchies, and collaborated closely with Curate to surface actionable multi-region performance insights and territory-level growth opportunities.',
       ],
     },
     {
@@ -75,9 +75,9 @@ export const PORTFOLIO = {
       period: 'March 2025 – July 2025',
       location: 'Remote',
       bullets: [
-        'Built end-to-end interactive analytics dashboards and predictive machine-learning models using Python, Excel, and Power BI to translate complex operational datasets into clear, decision-ready business insights.',
-        'Authored in-depth technical articles and industry case studies examining practical AI, forecasting, and analytics applications across FMCG, retail, and enterprise domains to strengthen technical communication and product education.',
-        'Designed structured tool-comparison guides and practical Q&A reference manuals that simplified data science workflows, enabling non-technical learners and business users to adopt analytics tools faster and more confidently.',
+        'Built end-to-end interactive analytics dashboards and predictive machine-learning models using Python, Excel, and Power BI to clean, model, and translate complex operational datasets into clear, decision-ready business insights and KPI scorecards for diverse project stakeholders.',
+        'Authored in-depth technical blogs and industry case studies examining practical AI, demand forecasting, and business analytics applications across FMCG, retail, and enterprise domains to strengthen executive storytelling, product education, and analytics adoption among business readers.',
+        'Designed structured tool-comparison guides and practical Q&A reference manuals that simplified end-to-end data science workflows, enabling non-technical learners and business users to evaluate, onboard, and apply modern analytics tools significantly faster and with greater confidence.',
       ],
     },
     {
@@ -86,9 +86,9 @@ export const PORTFOLIO = {
       period: 'April 2023 – May 2023',
       location: 'Bengaluru / Mumbai',
       bullets: [
-        'Re-engineered field dispatch and route optimisation plans for 15+ sample-collection agents across 8 high-density Bengaluru zones, driving a 25% improvement in daily collection efficiency and reducing laboratory test delays by 10%.',
-        'Identified, evaluated, and onboarded 5 reliable logistics vendors for inter-city sample dispatches to Mumbai, cutting average transit turnaround time by 20% and strengthening cold-chain/dispatch continuity.',
-        'Streamlined end-to-end sample registration workflows by auditing bottlenecks with operations staff and recommending targeted SOP improvements that accelerated lab turnaround and minimized manual rework.',
+        'Re-engineered field dispatch schedules and route optimisation plans for 15+ collection agents across 8 Bengaluru zones using structured territory mapping, driving a 25% improvement in daily collection efficiency while lowering laboratory test turnaround delays by 10%.',
+        'Identified, evaluated, and onboarded 5 reliable logistics vendors for inter-city sample dispatches to Mumbai, negotiating service expectations to cut average transit turnaround time by 20% and strengthening end-to-end operational continuity across regional dispatch hubs.',
+        'Streamlined end-to-end sample registration workflows by auditing process bottlenecks directly with operations staff, documenting handoff gaps, and recommending targeted SOP improvements that accelerated laboratory turnaround time, improved data accuracy, and minimised manual rework.',
       ],
     },
     {
@@ -97,8 +97,8 @@ export const PORTFOLIO = {
       period: 'November 2022 – December 2022',
       location: 'India',
       bullets: [
-        'Conducted competitive benchmarking and impact analysis across ArcelorMittal Nippon Steel’s CSR portfolio against industry peers, formulating structured recommendations to strengthen programme effectiveness and stakeholder alignment.',
-        'Executed on-ground field visits to plant-adjacent community initiatives to audit execution progress, document ground-level feedback, and support transparent monitoring and reporting of CSR deliverables.',
+        'Conducted thorough competitive benchmarking and impact analysis across ArcelorMittal Nippon Steel’s CSR portfolio against leading industry peers, formulating structured, evidence-backed recommendations to elevate programme effectiveness, community reach, and stakeholder alignment.',
+        'Executed on-ground field visits to plant-adjacent community initiatives to audit execution progress, interact with local beneficiaries, document qualitative feedback, and support transparent monitoring, compliance tracking, and governance reporting of ongoing CSR deliverables.',
       ],
     },
   ] as ExperienceItem[],
@@ -109,8 +109,8 @@ export const PORTFOLIO = {
       organization: 'IIM Jammu',
       period: '2024 – Present',
       bullets: [
-        'Directed end-to-end planning, scheduling, cross-team coordination, and execution of flagship institute sports tournaments for 800+ students, including National Sports Week 2024, Prahaar 2.0, and Section Wars 4.0.',
-        'Owned full-lifecycle procurement, inventory control, vendor coordination, and bookkeeping for sports assets valued at INR 20 lakh, driving optimal utilisation, preventive maintenance, and minimal wastage or loss.',
+        'Directed end-to-end planning, budgeting, scheduling, and cross-team execution of flagship institute sports tournaments for 800+ students, including National Sports Week 2024, Prahaar 2.0, and Section Wars 4.0, coordinating fixtures, logistics, venues, and inter-committee communications seamlessly.',
+        'Owned full-lifecycle procurement, inventory control, vendor coordination, and transparent bookkeeping for institute sports assets valued at INR 20 lakh, implementing tracking checks that strengthened asset utilisation, preventive maintenance, and accountability while minimising wastage or loss.',
       ],
     },
     {
@@ -118,8 +118,7 @@ export const PORTFOLIO = {
       organization: 'IIM Jammu',
       period: 'February 2022 – March 2024',
       bullets: [
-        'Acted as primary liaison resolving IT infrastructure issues and coordinating technical support teams across high-visibility institute conferences, workshops, and academic events with zero major downtime.',
-        'Spearheaded 5+ institute-wide technology events that drove a 20% increase in student participation, while managing the committee’s official Instagram handle to expand digital outreach and engagement.',
+        'Served as primary liaison resolving IT issues and coordinating technical teams across major institute events; organised 5+ institute-wide technology events contributing to 20% higher student participation while managing the committee’s official Instagram handle and digital promotion campaigns.',
       ],
     },
   ] as LeadershipItem[],
