@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail, MapPin, Phone, Printer } from 'lucide-react';
+import { Download, Github, Linkedin, Mail, MapPin, Phone, Printer } from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolioConfig';
 
 export const ResumeApp: React.FC = () => {
@@ -15,14 +15,25 @@ export const ResumeApp: React.FC = () => {
           alignItems: 'center',
           justifyContent: 'space-between',
           gap: 8,
+          flexWrap: 'wrap',
         }}
       >
         <span style={{ fontSize: 12, color: '#334155', fontWeight: 600 }}>
           PDF Reader — {PORTFOLIO.owner.name.replace(/\s+/g, '_')}_Resume.pdf
         </span>
-        <button className="xp-btn" onClick={() => window.print()}>
-          <Printer size={13} /> Print / Save PDF
-        </button>
+        <div style={{ display: 'flex', gap: 6 }}>
+          <a
+            href="./Ayandeep_Maji_Resume.pdf"
+            download="Ayandeep_Maji_Resume.pdf"
+            className="xp-btn primary"
+            style={{ textDecoration: 'none' }}
+          >
+            <Download size={13} /> Download PDF
+          </a>
+          <button className="xp-btn" onClick={() => window.print()}>
+            <Printer size={13} /> Print
+          </button>
+        </div>
       </div>
 
       {/* Paper Sheet */}

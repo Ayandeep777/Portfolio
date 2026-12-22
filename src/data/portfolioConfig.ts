@@ -28,7 +28,7 @@ export const PORTFOLIO = {
     linkedin: 'https://www.linkedin.com/in/ayandeep-maji/',
     website: 'https://ayandeep777.github.io/Portfolio/',
     summary:
-      'MBA candidate at IIM Jammu with experience in FMCG sales analytics, business intelligence, data science, and operations improvement. Skilled in dashboard development, KPI tracking, stakeholder reporting, and data-led process improvement; interested in business analytics, customer development, and commercial roles.',
+      'Results-driven MBA candidate at IIM Jammu combining hands-on FMCG sales analytics, business intelligence (Power BI, SQL, Excel, Python), data science, and operations optimisation. Proven track record of building real-time executive dashboards across 500+ retail outlets, cutting recurring reporting effort by 6 hours/week, and boosting field route efficiency by 25%. Seeking high-impact Business Analytics, Customer Development, and Commercial Strategy roles.',
     avatarInitials: 'AM',
     stickyNoteDefault: 'Hi there! Click the CRT monitor to boot AYANDEEP-XP.',
   },
@@ -36,23 +36,25 @@ export const PORTFOLIO = {
   metrics: [
     { label: 'Outlets Tracked (BI)', value: '500+' },
     { label: 'Route Efficiency Gain', value: '25%' },
-    { label: 'Internships Completed', value: '4' },
+    { label: 'Reporting Saved/Wk', value: '6 hrs' },
     { label: 'Public GitHub Projects', value: '5' },
   ],
 
   skills: {
-    'Technical Tools': ['Excel', 'Power BI', 'R Studio', 'SQL', 'Python'],
-    'Core Skills': [
+    'Technical & BI Tools': ['Microsoft Excel (Pivot, Lookups)', 'Power BI', 'SQL', 'Python', 'R Studio', 'Plotly', 'Streamlit'],
+    'Analytics & Commercial': [
       'Sales Analytics',
+      'Business Intelligence',
+      'KPI Tracking & Governance',
       'Dashboard Development',
-      'KPI Tracking',
       'Data Visualisation',
       'Predictive Modelling',
-      'Stakeholder Coordination',
-      'Process Optimisation',
       'Reporting Automation',
+      'Route & Process Optimisation',
+      'Stakeholder Management',
+      'Vendor Onboarding',
     ],
-    'AI, NLP & Web': ['YOLO11n', 'LSTM (TensorFlow/Keras)', 'PSO', 'spaCy', 'VADER', 'Streamlit', 'Plotly', 'Three.js'],
+    'AI, NLP & Web': ['YOLO11n', 'LSTM (TensorFlow/Keras)', 'PSO', 'spaCy (POS/NER)', 'VADER', 'BeautifulSoup', 'Three.js', 'React'],
   },
 
   experience: [
@@ -62,9 +64,9 @@ export const PORTFOLIO = {
       period: 'April 2025 – June 2025',
       location: 'India',
       bullets: [
-        'Developed a real-time Power BI dashboard tracking outlet coverage and sales-team efficiency across 500 outlets in 6 regions, used by 12 sales officers.',
-        'Streamlined recurring performance reporting through dashboard monitoring and automation, saving approximately 6 hours per week.',
-        'Interviewed stakeholders to document reporting requirements, trained users across hierarchies, and collaborated with Curate on multi-region performance insights.',
+        'Architected and deployed a real-time Power BI sales analytics dashboard tracking outlet coverage, distributor execution, and field-team productivity across 500 retail outlets and 6 regions, actively adopted by 12 sales officers for daily territory reviews.',
+        'Automated recurring weekly and monthly performance reporting pipelines through structured KPI monitoring and standardised templates, eliminating manual consolidation and saving approximately 6 hours of team effort every week.',
+        'Conducted structured requirement-gathering interviews with cross-functional sales stakeholders, delivered hands-on user training across field and management hierarchies, and collaborated with Curate to uncover actionable multi-region performance insights.',
       ],
     },
     {
@@ -73,9 +75,9 @@ export const PORTFOLIO = {
       period: 'March 2025 – July 2025',
       location: 'Remote',
       bullets: [
-        'Developed interactive dashboards and predictive models using Python, Excel, and Power BI.',
-        'Authored technical blogs and case studies on AI applications across industries.',
-        'Created comparison guides and Q&A manuals to simplify data science tools for users.',
+        'Built end-to-end interactive analytics dashboards and predictive machine-learning models using Python, Excel, and Power BI to translate complex operational datasets into clear, decision-ready business insights.',
+        'Authored in-depth technical articles and industry case studies examining practical AI, forecasting, and analytics applications across FMCG, retail, and enterprise domains to strengthen technical communication and product education.',
+        'Designed structured tool-comparison guides and practical Q&A reference manuals that simplified data science workflows, enabling non-technical learners and business users to adopt analytics tools faster and more confidently.',
       ],
     },
     {
@@ -84,9 +86,9 @@ export const PORTFOLIO = {
       period: 'April 2023 – May 2023',
       location: 'Bengaluru / Mumbai',
       bullets: [
-        'Optimised route plans for 15+ collection agents across 8 Bengaluru zones, improving collection efficiency by 25% and reducing test delays by 10%.',
-        'Onboarded 5 vendors for sample dispatches to Mumbai, cutting transit time by 20%.',
-        'Supported sample registration and recommended process improvements to improve turnaround.',
+        'Re-engineered field dispatch and route optimisation plans for 15+ sample-collection agents across 8 high-density Bengaluru zones, driving a 25% improvement in daily collection efficiency and reducing laboratory test delays by 10%.',
+        'Identified, evaluated, and onboarded 5 reliable logistics vendors for inter-city sample dispatches to Mumbai, cutting average transit turnaround time by 20% and strengthening cold-chain/dispatch continuity.',
+        'Streamlined end-to-end sample registration workflows by auditing bottlenecks with operations staff and recommending targeted SOP improvements that accelerated lab turnaround and minimized manual rework.',
       ],
     },
     {
@@ -95,8 +97,8 @@ export const PORTFOLIO = {
       period: 'November 2022 – December 2022',
       location: 'India',
       bullets: [
-        'Analysed CSR initiatives and industry competitors and recommended improvements to CSR performance.',
-        'Conducted field visits to monitor plant CSR activities.',
+        'Conducted competitive benchmarking and impact analysis across ArcelorMittal Nippon Steel’s CSR portfolio against industry peers, formulating structured recommendations to strengthen programme effectiveness and stakeholder alignment.',
+        'Executed on-ground field visits to plant-adjacent community initiatives to audit execution progress, document ground-level feedback, and support transparent monitoring and reporting of CSR deliverables.',
       ],
     },
   ] as ExperienceItem[],
@@ -105,9 +107,10 @@ export const PORTFOLIO = {
     {
       role: 'Sports Committee Coordinator',
       organization: 'IIM Jammu',
+      period: '2024 – Present',
       bullets: [
-        'Coordinated sports events for 800+ students, including National Sports Week 2024, Prahaar 2.0, and Section Wars 4.0.',
-        'Managed procurement, inventory, and bookkeeping for sports inventory worth INR 20 lakh, focusing on utilisation, maintenance, and minimising wastage or losses.',
+        'Directed end-to-end planning, scheduling, cross-team coordination, and execution of flagship institute sports tournaments for 800+ students, including National Sports Week 2024, Prahaar 2.0, and Section Wars 4.0.',
+        'Owned full-lifecycle procurement, inventory control, vendor coordination, and bookkeeping for sports assets valued at INR 20 lakh, driving optimal utilisation, preventive maintenance, and minimal wastage or loss.',
       ],
     },
     {
@@ -115,13 +118,13 @@ export const PORTFOLIO = {
       organization: 'IIM Jammu',
       period: 'February 2022 – March 2024',
       bullets: [
-        'Liaised on IT issues and supported technical teams during institute events.',
-        'Organised 5+ institute-wide technology events, contributing to 20% higher student participation, and managed the committee’s Instagram handle.',
+        'Acted as primary liaison resolving IT infrastructure issues and coordinating technical support teams across high-visibility institute conferences, workshops, and academic events with zero major downtime.',
+        'Spearheaded 5+ institute-wide technology events that drove a 20% increase in student participation, while managing the committee’s official Instagram handle to expand digital outreach and engagement.',
       ],
     },
   ] as LeadershipItem[],
 
-  achievements: ['Second place in interschool badminton.'],
+  achievements: ['Second place in interschool badminton competition; active photographer and competitive sports enthusiast.'],
 
   education: [
     {

@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react';
-import { Award, ExternalLink, Github, Linkedin, Mail, MapPin, Monitor, Phone, X } from 'lucide-react';
+import { Award, Download, ExternalLink, Github, Linkedin, Mail, MapPin, Monitor, Phone, X } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolioConfig';
 
 interface RecruiterPanelProps {
@@ -105,7 +105,27 @@ export const RecruiterPanel: React.FC<RecruiterPanelProps> = ({ onClose, onEnter
             </div>
           </div>
 
-          <div style={{ display: 'flex', gap: 8 }}>
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <a
+              href="./Ayandeep_Maji_Resume.pdf"
+              download="Ayandeep_Maji_Resume.pdf"
+              style={{
+                border: '1px solid rgba(153,246,228,0.65)',
+                background: '#0d9488',
+                color: '#fff',
+                borderRadius: 8,
+                padding: '8px 12px',
+                cursor: 'pointer',
+                display: 'inline-flex',
+                alignItems: 'center',
+                gap: 6,
+                fontSize: 12.5,
+                fontWeight: 700,
+                textDecoration: 'none',
+              }}
+            >
+              <Download size={14} /> Download Resume PDF
+            </a>
             <button
               onClick={() => {
                 onClose();
