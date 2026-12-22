@@ -258,6 +258,8 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
           src="./images/room-dusk.jpg"
           alt="Cozy photorealistic dusk bedroom desk with vintage CRT monitor, warm desk lamp, cassette boombox, coffee mug, framed posters, and hanging conference lanyard"
           className="photo-room-img"
+          fetchPriority="high"
+          decoding="async"
           draggable={false}
         />
 
