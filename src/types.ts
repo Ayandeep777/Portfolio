@@ -30,6 +30,20 @@ export interface ExperienceItem {
   bullets: string[];
 }
 
+export interface LeadershipItem {
+  role: string;
+  organization: string;
+  period?: string;
+  bullets: string[];
+}
+
+export interface EducationItem {
+  degree: string;
+  school: string;
+  year: string;
+  note?: string;
+}
+
 export interface PosterItem {
   id: string;
   title: string;

@@ -1,6 +1,8 @@
 import {
+  EducationItem,
   ExperienceItem,
   GuestbookEntry,
+  LeadershipItem,
   PosterItem,
   ProjectItem,
   TrackItem,
@@ -9,7 +11,7 @@ import {
 /**
  * ============================================================================
  *  SINGLE EDITABLE PORTFOLIO CONFIG
- *  Pre-populated with Ayandeep Maji's (Ayandeep777) public GitHub repositories.
+ *  Pre-populated with Ayandeep Maji's (Ayandeep777) resume and public GitHub repos.
  * ============================================================================
  */
 export const PORTFOLIO = {
@@ -17,55 +19,145 @@ export const PORTFOLIO = {
     name: 'Ayandeep Maji',
     handle: 'Ayandeep777',
     computerName: 'AYANDEEP-XP',
-    role: 'MBA Candidate (IIM Jammu) · AI, Analytics & Interactive Web Builder',
-    location: 'India',
-    availability: 'Open to Internships, Analytics Roles & Collaborations',
+    role: 'MBA Candidate, IIM Jammu · Business Analytics, BI & Commercial Strategy',
+    location: 'Jammu, India',
+    availability: 'Open to Business Analytics, Customer Development & Commercial Roles',
     email: 'ayandeepmaji@gmail.com',
+    phone: '+91 7797137536',
     github: 'https://github.com/Ayandeep777',
     linkedin: 'https://www.linkedin.com/in/ayandeep-maji/',
     website: 'https://ayandeep777.github.io/Portfolio/',
     summary:
-      'I build data-driven AI pipelines, interactive management dashboards, and memorable 3D web experiences. Combining business analytics from IIM Jammu with hands-on Python, NLP, computer vision, and creative frontend engineering.',
+      'MBA candidate at IIM Jammu with experience in FMCG sales analytics, business intelligence, data science, and operations improvement. Skilled in dashboard development, KPI tracking, stakeholder reporting, and data-led process improvement; interested in business analytics, customer development, and commercial roles.',
     avatarInitials: 'AM',
     stickyNoteDefault: 'Hi there! Click the CRT monitor to boot AYANDEEP-XP.',
   },
 
   metrics: [
-    { label: 'Public GitHub Repos', value: '5' },
-    { label: 'Live 3D Web Apps', value: '2' },
-    { label: 'AI / NLP Projects', value: '3' },
-    { label: 'GitHub Stars', value: '2+' },
+    { label: 'Outlets Tracked (BI)', value: '500+' },
+    { label: 'Route Efficiency Gain', value: '25%' },
+    { label: 'Internships Completed', value: '4' },
+    { label: 'Public GitHub Projects', value: '5' },
   ],
 
   skills: {
-    'AI & Analytics': ['Python', 'YOLO11n', 'LSTM (TensorFlow/Keras)', 'PSO Optimization', 'Scikit-learn', 'Pandas / NumPy'],
-    'NLP & Research': ['BeautifulSoup', 'VADER', 'TextBlob', 'spaCy (POS/NER)', 'MALLET / Tomotopy', 'Logistic Regression'],
-    'Web & Creative': ['React', 'TypeScript', 'Three.js', 'Streamlit', 'Plotly', 'Web Audio API'],
-    Tooling: ['Git / GitHub Pages', 'OpenCV', 'BoT-SORT', 'Jupyter Notebook', 'Vite'],
+    'Technical Tools': ['Excel', 'Power BI', 'R Studio', 'SQL', 'Python'],
+    'Core Skills': [
+      'Sales Analytics',
+      'Dashboard Development',
+      'KPI Tracking',
+      'Data Visualisation',
+      'Predictive Modelling',
+      'Stakeholder Coordination',
+      'Process Optimisation',
+      'Reporting Automation',
+    ],
+    'AI, NLP & Web': ['YOLO11n', 'LSTM (TensorFlow/Keras)', 'PSO', 'spaCy', 'VADER', 'Streamlit', 'Plotly', 'Three.js'],
   },
 
   experience: [
     {
-      role: 'MBA Candidate (Group Project Lead / Contributor)',
-      company: 'Indian Institute of Management Jammu (IIM Jammu)',
-      period: '2024 — Present',
-      location: 'Jammu, India',
+      role: 'Sales Intern',
+      company: 'SAJ Food Products Pvt. Ltd. – Biskfarm',
+      period: 'April 2025 – June 2025',
+      location: 'India',
       bullets: [
-        'Built SmartFlow — an AI-driven adaptive traffic signal system (Advanced Business Analytics, guided by Dr. Sundar).',
-        'Co-created KRUNCH by Nestlé — a 23-stop interactive 3D web presentation for Product & Brand Management.',
-        'Developed the V-Guard ClimateCool Control Tower dashboard blending live weather with demand forecasting.',
+        'Developed a real-time Power BI dashboard tracking outlet coverage and sales-team efficiency across 500 outlets in 6 regions, used by 12 sales officers.',
+        'Streamlined recurring performance reporting through dashboard monitoring and automation, saving approximately 6 hours per week.',
+        'Interviewed stakeholders to document reporting requirements, trained users across hierarchies, and collaborated with Curate on multi-region performance insights.',
+      ],
+    },
+    {
+      role: 'Data Science Intern',
+      company: 'inGrade',
+      period: 'March 2025 – July 2025',
+      location: 'Remote',
+      bullets: [
+        'Developed interactive dashboards and predictive models using Python, Excel, and Power BI.',
+        'Authored technical blogs and case studies on AI applications across industries.',
+        'Created comparison guides and Q&A manuals to simplify data science tools for users.',
+      ],
+    },
+    {
+      role: 'Operations Intern',
+      company: 'Equinox Labs Pvt. Ltd.',
+      period: 'April 2023 – May 2023',
+      location: 'Bengaluru / Mumbai',
+      bullets: [
+        'Optimised route plans for 15+ collection agents across 8 Bengaluru zones, improving collection efficiency by 25% and reducing test delays by 10%.',
+        'Onboarded 5 vendors for sample dispatches to Mumbai, cutting transit time by 20%.',
+        'Supported sample registration and recommended process improvements to improve turnaround.',
+      ],
+    },
+    {
+      role: 'CSR Intern',
+      company: 'ArcelorMittal Nippon Steel India Ltd.',
+      period: 'November 2022 – December 2022',
+      location: 'India',
+      bullets: [
+        'Analysed CSR initiatives and industry competitors and recommended improvements to CSR performance.',
+        'Conducted field visits to monitor plant CSR activities.',
       ],
     },
   ] as ExperienceItem[],
 
+  leadership: [
+    {
+      role: 'Sports Committee Coordinator',
+      organization: 'IIM Jammu',
+      bullets: [
+        'Coordinated sports events for 800+ students, including National Sports Week 2024, Prahaar 2.0, and Section Wars 4.0.',
+        'Managed procurement, inventory, and bookkeeping for sports inventory worth INR 20 lakh, focusing on utilisation, maintenance, and minimising wastage or losses.',
+      ],
+    },
+    {
+      role: 'IT Committee Member',
+      organization: 'IIM Jammu',
+      period: 'February 2022 – March 2024',
+      bullets: [
+        'Liaised on IT issues and supported technical teams during institute events.',
+        'Organised 5+ institute-wide technology events, contributing to 20% higher student participation, and managed the committee’s Instagram handle.',
+      ],
+    },
+  ] as LeadershipItem[],
+
+  achievements: ['Second place in interschool badminton.'],
+
   education: [
     {
-      degree: 'Master of Business Administration (MBA)',
-      school: 'Indian Institute of Management Jammu (IIM Jammu)',
-      year: '2024 — Present',
-      note: 'Roll No. MBA24057 · Focus on Business Analytics, Product & Brand Management',
+      degree: 'MBA',
+      school: 'Indian Institute of Management Jammu',
+      year: '2024 – 2027',
     },
+    {
+      degree: 'BBA (General Management)',
+      school: 'Indian Institute of Management Jammu',
+      year: '2024',
+      note: 'CGPA: 6.44/10',
+    },
+    {
+      degree: 'Class XII, CBSE',
+      school: 'Kendriya Vidyalaya, IIT Kharagpur',
+      year: '2021',
+      note: '94.2%',
+    },
+    {
+      degree: 'Class X, CBSE',
+      school: 'Kendriya Vidyalaya, IIT Kharagpur',
+      year: '2019',
+      note: '94.8%',
+    },
+  ] as EducationItem[],
+
+  certifications: [
+    'Data Visualization: Empowering Business with Effective Insights',
+    'Introduction to Operations Management',
+    'Digital Transformation and Industry 4.0',
+    'Bloomberg Market Concepts',
+    'Claude 101',
   ],
+
+  interests: ['Photography', 'Sports'],
 
   projects: [
     {

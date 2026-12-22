@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Mail, MapPin, Printer } from 'lucide-react';
+import { Github, Linkedin, Mail, MapPin, Phone, Printer } from 'lucide-react';
 import { PORTFOLIO } from '../../data/portfolioConfig';
 
 export const ResumeApp: React.FC = () => {
@@ -18,7 +18,7 @@ export const ResumeApp: React.FC = () => {
         }}
       >
         <span style={{ fontSize: 12, color: '#334155', fontWeight: 600 }}>
-          Adobe-Style Reader — {PORTFOLIO.owner.name}_Resume.pdf
+          PDF Reader — {PORTFOLIO.owner.name.replace(/\s+/g, '_')}_Resume.pdf
         </span>
         <button className="xp-btn" onClick={() => window.print()}>
           <Printer size={13} /> Print / Save PDF
@@ -29,7 +29,7 @@ export const ResumeApp: React.FC = () => {
       <div style={{ flex: 1, overflowY: 'auto', padding: 18 }}>
         <div
           style={{
-            maxWidth: 640,
+            maxWidth: 660,
             margin: '0 auto',
             background: '#ffffff',
             color: '#0f172a',
@@ -39,9 +39,12 @@ export const ResumeApp: React.FC = () => {
             fontFamily: 'Inter, system-ui, sans-serif',
           }}
         >
-          <div style={{ borderBottom: '2px solid #1d4ed8', paddingBottom: 14, marginBottom: 18 }}>
-            <h1 style={{ margin: 0, fontSize: 24, fontWeight: 800 }}>{PORTFOLIO.owner.name}</h1>
-            <div style={{ color: '#1d4ed8', fontWeight: 600, fontSize: 13.5, marginTop: 3 }}>
+          {/* Header */}
+          <div style={{ borderBottom: '2px solid #0f5f5a', paddingBottom: 14, marginBottom: 16 }}>
+            <h1 style={{ margin: 0, fontSize: 25, fontWeight: 800, color: '#0f2942', letterSpacing: 0.4 }}>
+              {PORTFOLIO.owner.name.toUpperCase()}
+            </h1>
+            <div style={{ color: '#0f5f5a', fontWeight: 600, fontSize: 13, marginTop: 3 }}>
               {PORTFOLIO.owner.role}
             </div>
             <div
@@ -51,17 +54,31 @@ export const ResumeApp: React.FC = () => {
                 gap: 12,
                 marginTop: 8,
                 fontSize: 11.5,
-                color: '#475569',
+                color: '#334155',
               }}
             >
+              <a
+                href={`mailto:${PORTFOLIO.owner.email}`}
+                style={{ color: '#0f5f5a', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+              >
+                <Mail size={12} /> {PORTFOLIO.owner.email}
+              </a>
+              <a
+                href={`tel:${PORTFOLIO.owner.phone.replace(/\s+/g, '')}`}
+                style={{ color: '#334155', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+              >
+                <Phone size={12} /> {PORTFOLIO.owner.phone}
+              </a>
               <span style={{ display: 'inline-flex', alignItems: 'center', gap: 4 }}>
                 <MapPin size={12} /> {PORTFOLIO.owner.location}
               </span>
               <a
-                href={`mailto:${PORTFOLIO.owner.email}`}
-                style={{ color: '#2563eb', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}
+                href={PORTFOLIO.owner.linkedin}
+                target="_blank"
+                rel="noreferrer"
+                style={{ color: '#0f5f5a', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}
               >
-                <Mail size={12} /> {PORTFOLIO.owner.email}
+                <Linkedin size={12} /> LinkedIn
               </a>
               <a
                 href={PORTFOLIO.owner.github}
@@ -71,42 +88,36 @@ export const ResumeApp: React.FC = () => {
               >
                 <Github size={12} /> GitHub
               </a>
-              <a
-                href={PORTFOLIO.owner.linkedin}
-                target="_blank"
-                rel="noreferrer"
-                style={{ color: '#334155', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4 }}
-              >
-                <Linkedin size={12} /> LinkedIn
-              </a>
             </div>
           </div>
 
-          <section style={{ marginBottom: 18 }}>
-            <h2 style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: 1, color: '#1e3a8a', margin: '0 0 6px' }}>
-              Summary
+          {/* Summary */}
+          <section style={{ marginBottom: 16 }}>
+            <h2 style={{ fontSize: 11.5, textTransform: 'uppercase', letterSpacing: 1, color: '#0f2942', borderBottom: '1px solid #0f5f5a', paddingBottom: 3, margin: '0 0 6px' }}>
+              Professional Summary
             </h2>
-            <p style={{ margin: 0, fontSize: 12.5, lineHeight: 1.6, color: '#334155' }}>
+            <p style={{ margin: 0, fontSize: 12.2, lineHeight: 1.55, color: '#334155' }}>
               {PORTFOLIO.owner.summary}
             </p>
           </section>
 
-          <section style={{ marginBottom: 18 }}>
-            <h2 style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: 1, color: '#1e3a8a', margin: '0 0 10px' }}>
-              Experience
+          {/* Experience */}
+          <section style={{ marginBottom: 16 }}>
+            <h2 style={{ fontSize: 11.5, textTransform: 'uppercase', letterSpacing: 1, color: '#0f2942', borderBottom: '1px solid #0f5f5a', paddingBottom: 3, margin: '0 0 10px' }}>
+              Professional Experience
             </h2>
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 11 }}>
               {PORTFOLIO.experience.map((exp) => (
                 <div key={`${exp.company}-${exp.role}`}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}>
-                    <strong style={{ fontSize: 13 }}>
-                      {exp.role} · <span style={{ color: '#2563eb' }}>{exp.company}</span>
+                    <strong style={{ fontSize: 12.8, color: '#0f5f5a' }}>
+                      {exp.role} <span style={{ color: '#64748b' }}>|</span> {exp.company}
                     </strong>
-                    <span style={{ fontSize: 11.5, color: '#64748b' }}>
-                      {exp.period} ({exp.location})
+                    <span style={{ fontSize: 11, color: '#475569', fontStyle: 'italic' }}>
+                      {exp.period}
                     </span>
                   </div>
-                  <ul style={{ margin: '5px 0 0', paddingLeft: 18, fontSize: 12, color: '#334155', lineHeight: 1.55 }}>
+                  <ul style={{ margin: '4px 0 0', paddingLeft: 18, fontSize: 11.8, color: '#334155', lineHeight: 1.5 }}>
                     {exp.bullets.map((b) => (
                       <li key={b}>{b}</li>
                     ))}
@@ -116,29 +127,88 @@ export const ResumeApp: React.FC = () => {
             </div>
           </section>
 
-          <section style={{ marginBottom: 18 }}>
-            <h2 style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: 1, color: '#1e3a8a', margin: '0 0 8px' }}>
-              Skills
+          {/* Leadership & Achievements */}
+          <section style={{ marginBottom: 16 }}>
+            <h2 style={{ fontSize: 11.5, textTransform: 'uppercase', letterSpacing: 1, color: '#0f2942', borderBottom: '1px solid #0f5f5a', paddingBottom: 3, margin: '0 0 10px' }}>
+              Leadership and Achievements
             </h2>
-            <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(220px, 1fr))', gap: 8 }}>
-              {Object.entries(PORTFOLIO.skills).map(([group, list]) => (
-                <div key={group} style={{ fontSize: 12, lineHeight: 1.5, color: '#334155' }}>
-                  <strong style={{ color: '#0f172a' }}>{group}:</strong> {list.join(', ')}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
+              {PORTFOLIO.leadership.map((item) => (
+                <div key={item.role}>
+                  <div style={{ display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 4 }}>
+                    <strong style={{ fontSize: 12.6, color: '#0f5f5a' }}>
+                      {item.role} <span style={{ color: '#64748b' }}>|</span> {item.organization}
+                    </strong>
+                    {item.period && (
+                      <span style={{ fontSize: 11, color: '#475569', fontStyle: 'italic' }}>{item.period}</span>
+                    )}
+                  </div>
+                  <ul style={{ margin: '4px 0 0', paddingLeft: 18, fontSize: 11.8, color: '#334155', lineHeight: 1.5 }}>
+                    {item.bullets.map((b) => (
+                      <li key={b}>{b}</li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+              {PORTFOLIO.achievements.length > 0 && (
+                <div style={{ fontSize: 11.8, color: '#334155' }}>
+                  <strong style={{ color: '#0f2942' }}>Achievement:</strong> {PORTFOLIO.achievements.join(' · ')}
+                </div>
+              )}
+            </div>
+          </section>
+
+          {/* Education */}
+          <section style={{ marginBottom: 16 }}>
+            <h2 style={{ fontSize: 11.5, textTransform: 'uppercase', letterSpacing: 1, color: '#0f2942', borderBottom: '1px solid #0f5f5a', paddingBottom: 3, margin: '0 0 8px' }}>
+              Education
+            </h2>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+              {PORTFOLIO.education.map((edu) => (
+                <div
+                  key={`${edu.degree}-${edu.school}`}
+                  style={{ display: 'flex', justifyContent: 'space-between', gap: 8, fontSize: 11.8, color: '#334155', flexWrap: 'wrap' }}
+                >
+                  <span>
+                    <strong style={{ color: '#0f2942' }}>{edu.degree}</strong> — {edu.school}
+                    {edu.note ? ` | ${edu.note}` : ''}
+                  </span>
+                  <span style={{ color: '#475569', whiteSpace: 'nowrap' }}>{edu.year}</span>
                 </div>
               ))}
             </div>
           </section>
 
-          <section>
-            <h2 style={{ fontSize: 12, textTransform: 'uppercase', letterSpacing: 1, color: '#1e3a8a', margin: '0 0 6px' }}>
-              Education
+          {/* Skills */}
+          <section style={{ marginBottom: 16 }}>
+            <h2 style={{ fontSize: 11.5, textTransform: 'uppercase', letterSpacing: 1, color: '#0f2942', borderBottom: '1px solid #0f5f5a', paddingBottom: 3, margin: '0 0 8px' }}>
+              Skills
             </h2>
-            {PORTFOLIO.education.map((edu) => (
-              <div key={edu.school} style={{ fontSize: 12.5, color: '#334155' }}>
-                <strong>{edu.degree}</strong> — {edu.school} ({edu.year})
-                <div style={{ fontSize: 11.5, color: '#64748b' }}>{edu.note}</div>
-              </div>
-            ))}
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 5 }}>
+              {Object.entries(PORTFOLIO.skills).map(([group, list]) => (
+                <div key={group} style={{ fontSize: 11.8, lineHeight: 1.5, color: '#334155' }}>
+                  <strong style={{ color: '#0f2942' }}>{group}:</strong> {list.join(', ')}
+                </div>
+              ))}
+            </div>
+          </section>
+
+          {/* Certifications */}
+          <section style={{ marginBottom: 12 }}>
+            <h2 style={{ fontSize: 11.5, textTransform: 'uppercase', letterSpacing: 1, color: '#0f2942', borderBottom: '1px solid #0f5f5a', paddingBottom: 3, margin: '0 0 6px' }}>
+              Certifications
+            </h2>
+            <div style={{ fontSize: 11.8, lineHeight: 1.55, color: '#334155' }}>
+              {PORTFOLIO.certifications.join(' • ')}
+            </div>
+          </section>
+
+          {/* Interests */}
+          <section>
+            <h2 style={{ fontSize: 11.5, textTransform: 'uppercase', letterSpacing: 1, color: '#0f2942', borderBottom: '1px solid #0f5f5a', paddingBottom: 3, margin: '0 0 6px' }}>
+              Interests
+            </h2>
+            <div style={{ fontSize: 11.8, color: '#334155' }}>{PORTFOLIO.interests.join(', ')}</div>
           </section>
         </div>
       </div>
