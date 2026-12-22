@@ -10,7 +10,7 @@ const SECRETS_STORAGE_KEY = 'portfolio_xp_secrets';
 
 function parseCompanyFromPath(): string | null {
   if (typeof window === 'undefined') return null;
-  const match = window.location.pathname.match(/^\/hi\/([^/]+)/i);
+  const match = window.location.pathname.match(/\/hi\/([^/]+)/i);
   if (!match) return null;
   return decodeURIComponent(match[1]).replace(/[-_]+/g, ' ').trim();
 }
