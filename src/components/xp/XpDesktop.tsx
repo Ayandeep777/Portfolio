@@ -256,13 +256,11 @@ export const XpDesktop: React.FC<XpDesktopProps> = ({
         setSelectedIcon(null);
       }}
     >
-      {/* Classic Bliss Wallpaper */}
-      <div className="xp-wallpaper">
-        <div className="xp-cloud xp-cloud-1" />
-        <div className="xp-cloud xp-cloud-2" />
-        <div className="xp-hill-back" />
-        <div className="xp-hill-front" />
-      </div>
+      {/* Photorealistic Bliss Wallpaper */}
+      <div
+        className="xp-wallpaper"
+        style={{ backgroundImage: "url('./images/bliss-wallpaper.jpg')" }}
+      />
 
       {/* Desktop Icons */}
       <div className="xp-icons-grid">
