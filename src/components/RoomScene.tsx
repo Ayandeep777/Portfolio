@@ -132,7 +132,8 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
   const [musicPlaying, setMusicPlaying] = useState(synthEngine.isPlaying());
   const [activePoster, setActivePoster] = useState<PosterItem | null>(null);
   const [zooming, setZooming] = useState(false);
-  const [hovered, setHovered] = useState<{ label: string; x: number; y: number } | null>(null);
+  const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
+  const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
   const [stageSize, setStageSize] = useState(() => {
     const vw = typeof window !== 'undefined' ? window.innerWidth : 1280;
@@ -169,7 +170,7 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
   const triggerBoot = () => {
     if (zooming) return;
     synthEngine.playChime('boot');
-    setHovered(null);
+    setHoveredLabel(null);
     const prefersReduced = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
     if (prefersReduced) {
       onEnterDesktop();
@@ -225,9 +226,7 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
     const nx = (e.clientX / window.innerWidth - 0.5) * 2;
     const ny = (e.clientY / window.innerHeight - 0.5) * 2;
     setParallax({ x: -nx * 10, y: -ny * 6 });
-    if (hovered) {
-      setHovered({ ...hovered, x: e.clientX, y: e.clientY });
-    }
+    setCursorPos({ x: e.clientX, y: e.clientY });
   };
 
   const stickyNoteText = companyName
@@ -274,17 +273,17 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
         {/* Subtle glowing CRT screen phosphor sheen + hover hint */}
         <div className="photo-crt-glow" aria-hidden="true" />
 
-        {/* Live subtle speaker pulse rings on the cassette boombox when playing */}
+        {/* Live subtle speaker pulse rings tightly aligned inside the boombox speaker cones */}
         {musicPlaying && (
           <>
             <div
               className="boombox-pulse"
-              style={{ left: '69.7%', top: '71.4%' }}
+              style={{ left: '70.1%', top: '72.8%' }}
               aria-hidden="true"
             />
             <div
               className="boombox-pulse"
-              style={{ left: '82.6%', top: '72.0%', animationDelay: '0.2s' }}
+              style={{ left: '82.8%', top: '74.2%', animationDelay: '0.2s' }}
               aria-hidden="true"
             />
           </>
@@ -328,9 +327,8 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
               }}
               aria-label={spot.ariaLabel}
               onClick={() => handleHotspotClick(spot)}
-              onPointerEnter={(e) => setHovered({ label: spot.label, x: e.clientX, y: e.clientY })}
-              onPointerMove={(e) => setHovered({ label: spot.label, x: e.clientX, y: e.clientY })}
-              onPointerLeave={() => setHovered(null)}
+              onPointerEnter={() => setHoveredLabel(spot.label)}
+              onPointerLeave={() => setHoveredLabel((cur) => (cur === spot.label ? null : cur))}
             >
               <span className="sr-only">{spot.label}</span>
             </button>
@@ -419,9 +417,9 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
       )}
 
       {/* Hover Tooltip */}
-      {hovered && !zooming && (
-        <div className="room-tooltip" role="tooltip" style={{ left: hovered.x, top: hovered.y }}>
-          {hovered.label}
+      {hoveredLabel && !zooming && (
+        <div className="room-tooltip" role="tooltip" style={{ left: cursorPos.x, top: cursorPos.y }}>
+          {hoveredLabel}
         </div>
       )}
 

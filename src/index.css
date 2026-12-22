@@ -234,25 +234,25 @@ button {
 
 .boombox-pulse {
   position: absolute;
-  width: 6.2%;
-  height: 11%;
+  width: 5.0%;
+  height: 9.0%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
-  border: 2px solid rgba(74, 222, 128, 0.65);
-  box-shadow: 0 0 18px rgba(74, 222, 128, 0.35);
+  border: 1.5px solid rgba(74, 222, 128, 0.58);
+  box-shadow: 0 0 12px rgba(74, 222, 128, 0.3);
   pointer-events: none;
-  animation: speakerPulse 0.7s ease-in-out infinite;
+  animation: speakerPulse 0.75s ease-in-out infinite;
 }
 
 @keyframes speakerPulse {
   0%,
   100% {
     transform: translate(-50%, -50%) scale(0.92);
-    opacity: 0.3;
+    opacity: 0.28;
   }
   50% {
-    transform: translate(-50%, -50%) scale(1.16);
-    opacity: 0.85;
+    transform: translate(-50%, -50%) scale(1.06);
+    opacity: 0.75;
   }
 }
 
