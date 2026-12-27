@@ -47,7 +47,7 @@ An interactive **photorealistic dusk bedroom** and **Windows XP desktop** portfo
 | **KRUNCH by Nestlé — 3D City** | Creative Tech | [Live Site](https://ayandeep777.github.io/Krunch/) · [GitHub](https://github.com/Ayandeep777/Krunch) |
 | **SmartFlow AI Traffic Control** | AI & Analytics | [GitHub](https://github.com/Ayandeep777/SmartFlow-AI-Traffic-Control) |
 | **Spider-Man (2002) Critic vs. User NLP** | AI & Analytics | [GitHub](https://github.com/Ayandeep777/spiderman-2002-critic-vs-user-nlp) |
-| **V-Guard ClimateCool Dashboard** | Web Apps | [GitHub](https://github.com/Ayandeep777/climatecool-dashboard) |
+| **V-Guard ClimateCool Dashboard** | Web Apps | [Live App](https://climatecool-dashboard-m6kvouixzgueu6aa2wzqqb.streamlit.app/) · [GitHub](https://github.com/Ayandeep777/climatecool-dashboard) |
 | **Portfolio XP — 3D Dusk Room** | Creative Tech | [Live Site](https://ayandeep777.github.io/Portfolio/) · [GitHub](https://github.com/Ayandeep777/Portfolio) |
 
 ---
