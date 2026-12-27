@@ -34,7 +34,7 @@ An interactive **photorealistic dusk bedroom** and **Windows XP desktop** portfo
   - **Snake.exe**: Retro arcade game with `localStorage` high score and D-pad controls.
   - **Notepad**: Auto-saving scratchpad with `.txt` export.
   - **Guestbook**: Leave a note persisted in `localStorage`.
-- **Quick Recruiter View**: Clean, scannable overview of summary, key metrics, all 4 internships, leadership & achievements, education, skills, certifications, all 6 public GitHub projects, and a direct **Download Resume PDF** button.
+- **Quick Recruiter View**: Clean, scannable overview of summary, key metrics, all 4 internships, leadership & achievements, education, skills, certifications, all 7 public GitHub projects, and a direct **Download Resume PDF** button.
 - **Accessible by Design**: Keyboard navigation (`Tab`, `Enter`/`Space`, `Escape`), high-contrast `:focus-visible` outlines, skip link, ARIA labels/live regions, and full `prefers-reduced-motion` support.
 
 ---
@@ -43,6 +43,7 @@ An interactive **photorealistic dusk bedroom** and **Windows XP desktop** portfo
 
 | Project | Category | Links |
 |---|---|---|
+| **Personal AI Knowledge Assistant** | AI & Analytics | [GitHub](https://github.com/Ayandeep777/Personal-AI-Knowledge-Assistant) |
 | **PARADOX-60 — 3D Time-Loop Deduction** | Creative Tech | [Live Game](https://ayandeep777.github.io/paradox-60/) · [GitHub](https://github.com/Ayandeep777/paradox-60) |
 | **KRUNCH by Nestlé — 3D City** | Creative Tech | [Live Site](https://ayandeep777.github.io/Krunch/) · [GitHub](https://github.com/Ayandeep777/Krunch) |
 | **SmartFlow AI Traffic Control** | AI & Analytics | [GitHub](https://github.com/Ayandeep777/SmartFlow-AI-Traffic-Control) |
