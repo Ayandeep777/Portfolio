@@ -37,7 +37,7 @@ export const PORTFOLIO = {
     { label: 'Outlets Tracked (BI)', value: '500+' },
     { label: 'Route Efficiency Gain', value: '25%' },
     { label: 'Reporting Saved/Wk', value: '6 hrs' },
-    { label: 'Public GitHub Projects', value: '5' },
+    { label: 'Public GitHub Projects', value: '6' },
   ],
 
   skills: {
@@ -162,6 +162,25 @@ export const PORTFOLIO = {
   interests: ['Photography', 'Sports'],
 
   projects: [
+    {
+      id: 'paradox-60',
+      title: 'PARADOX-60 — 3D Time-Loop Deduction',
+      category: 'Creative Tech',
+      year: '2026',
+      tagline: 'First-person 3D time-loop puzzle escape set inside a flooded deep-sea research relay.',
+      description:
+        'Built with Three.js (WebGL2 PBR), React, TypeScript, and synthesized Web Audio. Every 60-second loop records your physical path and interactions as a translucent atmospheric diving-suit Echo (up to 3 simultaneous Echo slots). Cooperate with your past selves, recover a 3-digit override code from environmental clues (time-gated CRT, UV blackout window, security feed), and launch the escape pod.',
+      highlights: [
+        '30 Hz motion/action recorder & 3-slot Echo replay engine with Paradox desync detection',
+        'Procedural weathered steel PBR textures, arched pressure-hull ribs, volumetric shafts & Web Audio synth',
+        'Field Briefing instructions, contextual Hint system (H), Timeline Blueprint (TAB) & Mouse Sensitivity slider',
+      ],
+      tech: ['Three.js', 'React', 'TypeScript', 'WebGL2 PBR', 'Web Audio API', 'GitHub Pages'],
+      liveUrl: 'https://ayandeep777.github.io/paradox-60/',
+      repoUrl: 'https://github.com/Ayandeep777/paradox-60',
+      accent: '#c29552',
+      featured: true,
+    },
     {
       id: 'Krunch',
       title: 'KRUNCH by Nestlé — 3D City',
