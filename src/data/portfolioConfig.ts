@@ -352,7 +352,7 @@ export const PORTFOLIO = {
       id: 'gb-1',
       name: 'Visitor',
       role: 'Explorer',
-      message: 'Welcome to AYANDEEP-XP! Check out all 5 public GitHub projects in My Projects.',
+      message: 'Welcome to AYANDEEP-XP! Check out all 6 public GitHub projects in My Projects.',
       timestamp: '2026-12-22',
     },
   ] as GuestbookEntry[],
