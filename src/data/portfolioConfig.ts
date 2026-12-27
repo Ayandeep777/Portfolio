@@ -37,7 +37,7 @@ export const PORTFOLIO = {
     { label: 'Outlets Tracked (BI)', value: '500+' },
     { label: 'Route Efficiency Gain', value: '25%' },
     { label: 'Reporting Saved/Wk', value: '6 hrs' },
-    { label: 'Public GitHub Projects', value: '6' },
+    { label: 'Public GitHub Projects', value: '7' },
   ],
 
   skills: {
@@ -54,7 +54,7 @@ export const PORTFOLIO = {
       'Stakeholder Management',
       'Vendor Onboarding',
     ],
-    'AI, NLP & Web': ['YOLO11n', 'LSTM (TensorFlow/Keras)', 'PSO', 'spaCy (POS/NER)', 'VADER', 'BeautifulSoup', 'Three.js', 'React'],
+    'AI, NLP & Web': ['YOLO11n', 'LSTM (TensorFlow/Keras)', 'PSO', 'spaCy (POS/NER)', 'VADER', 'BeautifulSoup', 'RAG', 'ChromaDB', 'FastAPI', 'Three.js', 'React'],
   },
 
   experience: [
@@ -162,6 +162,25 @@ export const PORTFOLIO = {
   interests: ['Photography', 'Sports'],
 
   projects: [
+    {
+      id: 'personal-ai-knowledge-assistant',
+      title: 'Personal AI Knowledge Assistant',
+      category: 'AI & Analytics',
+      year: '2026',
+      tagline: 'Full-stack RAG assistant over personal notes, documents, and emails with inline citations.',
+      description:
+        'A local-first Retrieval-Augmented Generation (RAG) workspace built with FastAPI, ChromaDB, and React/TypeScript. Fuses dense vector similarity with BM25 lexical search via Reciprocal Rank Fusion (RRF) to deliver clickable [n] inline citations, chunk score breakdowns, and cross-source conflict, timeline, and action-item insights across notes, documents, and emails.',
+      highlights: [
+        'Hybrid ChromaDB + BM25 RRF retrieval with SHA-256 content-hash deduplication & offline fallback',
+        'Clickable inline [n] citations with Vector vs. BM25 score inspector & PDF/Markdown/EML ingestion',
+        'Cross-Source Insights dashboard plus optional Gemini & OpenAI REST provider modes',
+      ],
+      tech: ['Python', 'FastAPI', 'ChromaDB', 'RAG', 'React', 'TypeScript', 'Vite'],
+      liveUrl: 'https://github.com/Ayandeep777/Personal-AI-Knowledge-Assistant',
+      repoUrl: 'https://github.com/Ayandeep777/Personal-AI-Knowledge-Assistant',
+      accent: '#6366f1',
+      featured: true,
+    },
     {
       id: 'paradox-60',
       title: 'PARADOX-60 — 3D Time-Loop Deduction',
@@ -352,7 +371,7 @@ export const PORTFOLIO = {
       id: 'gb-1',
       name: 'Visitor',
       role: 'Explorer',
-      message: 'Welcome to AYANDEEP-XP! Check out all 6 public GitHub projects in My Projects.',
+      message: 'Welcome to AYANDEEP-XP! Check out all 7 public GitHub projects in My Projects.',
       timestamp: '2026-12-22',
     },
   ] as GuestbookEntry[],
