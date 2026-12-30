@@ -21,11 +21,21 @@ interface Hotspot {
   top: string;
   width: string;
   height: string;
-  kind: 'monitor' | 'lamp' | 'boombox' | 'mug' | 'lanyard' | 'poster';
+  kind: 'monitor' | 'lamp' | 'boombox' | 'mug' | 'lanyard' | 'poster' | 'blinds';
   posterIndex?: number;
 }
 
 const HOTSPOTS: Hotspot[] = [
+  {
+    id: 'window-blinds',
+    label: 'Window Blinds',
+    ariaLabel: 'Toggle animated window blinds down or up',
+    left: '0.0%',
+    top: '0.0%',
+    width: '10.6%',
+    height: '67.5%',
+    kind: 'blinds',
+  },
   {
     id: 'crt-monitor',
     label: 'CRT Monitor',
@@ -111,14 +121,41 @@ const HOTSPOTS: Hotspot[] = [
   },
 ];
 
-const DUST_MOTES = Array.from({ length: 22 }, (_, i) => ({
-  id: i,
-  left: `${8 + ((i * 19) % 84)}%`,
-  top: `${12 + ((i * 23) % 72)}%`,
-  size: `${2 + (i % 3)}px`,
-  duration: `${7 + (i % 6) * 1.8}s`,
-  delay: `${-(i * 0.7)}s`,
-}));
+// Arching fairy/string lights: start above window -> swoop in half-circles over posters -> end at plants
+const STRING_LIGHTS = [
+  { x: 11.5, y: 12.2 },
+  { x: 14.5, y: 14.4 },
+  { x: 18.0, y: 15.6 },
+  { x: 21.8, y: 15.6 },
+  { x: 25.4, y: 14.2 },
+  { x: 28.4, y: 11.8 },
+  { x: 31.6, y: 9.0 },
+  { x: 35.8, y: 9.9 },
+  { x: 40.0, y: 9.8 },
+  { x: 43.2, y: 8.6 },
+  { x: 46.8, y: 10.0 },
+  { x: 50.8, y: 10.4 },
+  { x: 54.4, y: 9.4 },
+  { x: 58.0, y: 9.8 },
+  { x: 62.0, y: 10.4 },
+  { x: 66.2, y: 9.6 },
+  { x: 69.8, y: 11.8 },
+  { x: 73.2, y: 14.6 },
+  { x: 76.6, y: 17.6 },
+  { x: 79.6, y: 20.6 },
+  { x: 82.4, y: 22.8 },
+];
+
+// Keep gentle ambient dust motes strictly off the CRT monitor screen
+const DUST_MOTES = [
+  { id: 0, left: '12%', top: '26%', size: '2px', duration: '9s', delay: '0s' },
+  { id: 1, left: '16%', top: '34%', size: '2.5px', duration: '11s', delay: '-2s' },
+  { id: 2, left: '22%', top: '28%', size: '2px', duration: '8s', delay: '-4s' },
+  { id: 3, left: '26%', top: '42%', size: '2.5px', duration: '10s', delay: '-1s' },
+  { id: 4, left: '74%', top: '26%', size: '2px', duration: '9.5s', delay: '-3s' },
+  { id: 5, left: '80%', top: '32%', size: '2.5px', duration: '12s', delay: '-5s' },
+  { id: 6, left: '84%', top: '40%', size: '2px', duration: '8.5s', delay: '-2.5s' },
+];
 
 export const RoomScene: React.FC<RoomSceneProps> = ({
   companyName,
@@ -129,6 +166,7 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
   onOpenResumeFromRoom,
 }) => {
   const [lampOn, setLampOn] = useState(true);
+  const [blindsClosed, setBlindsClosed] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(synthEngine.isPlaying());
   const [activePoster, setActivePoster] = useState<PosterItem | null>(null);
   const [zooming, setZooming] = useState(false);
@@ -190,6 +228,11 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
         setLampOn((prev) => !prev);
         synthEngine.playChime('click');
         onDiscoverSecret('lamp', 'Desk Lamp Toggled');
+        break;
+      case 'blinds':
+        setBlindsClosed((prev) => !prev);
+        synthEngine.playChime('click');
+        onDiscoverSecret('blinds', 'Window Blinds Pulled');
         break;
       case 'boombox': {
         const track = synthEngine.getCurrentTrack() || PORTFOLIO.playlist[0];
@@ -263,6 +306,48 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
           draggable={false}
         />
 
+        {/* Animated Venetian Window Shade / Blinds (click window to toggle down/up) */}
+        <div
+          className={`window-shade-overlay ${blindsClosed ? 'shade-closed' : 'shade-open'}`}
+          aria-hidden="true"
+        >
+          <div className="window-shade-slats" />
+          <div className="window-shade-bar" />
+        </div>
+
+        {/* Soft dusk shadow cast from window when shade is pulled down */}
+        <div
+          className={`window-shade-dim ${blindsClosed ? 'shade-closed' : ''}`}
+          aria-hidden="true"
+        />
+
+        {/* Warm arching fairy/string lights above the window, over posters, ending at the plants */}
+        <div className="string-lights-layer" aria-hidden="true">
+          <svg
+            viewBox="0 0 100 56.25"
+            preserveAspectRatio="none"
+            className="string-lights-wire"
+          >
+            <path
+              d="M 10.2 6.8 Q 19.5 11.4 29.0 6.4 Q 36.2 4.2 43.2 4.8 Q 50.2 6.4 56.6 5.0 Q 63.2 6.6 69.8 6.6 Q 76.2 10.0 82.8 12.8"
+              fill="none"
+              stroke="rgba(22, 26, 40, 0.72)"
+              strokeWidth="0.16"
+            />
+          </svg>
+          {STRING_LIGHTS.map((bulb, i) => (
+            <span
+              key={i}
+              className={`string-bulb ${lampOn ? '' : 'dim-room'}`}
+              style={{
+                left: `${bulb.x}%`,
+                top: `${bulb.y}%`,
+                animationDelay: `${-(i * 0.42)}s`,
+              }}
+            />
+          ))}
+        </div>
+
         {/* Lamp-off realistic moody darkness overlay (keeps CRT monitor glowing in the dark!) */}
         <div
           className={`photo-lamp-overlay ${lampOn ? 'lamp-on' : 'lamp-off'}`}
@@ -272,7 +357,7 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
         {/* Warm flickering lamp halo when ON */}
         {lampOn && <div className="photo-lamp-halo" aria-hidden="true" />}
 
-        {/* Subtle glowing CRT screen phosphor sheen + hover hint */}
+        {/* Clean subtle phosphor edge glow around the CRT monitor (no distracting lines across screen) */}
         <div className="photo-crt-glow" aria-hidden="true" />
 
         {/* Live subtle speaker pulse rings tightly aligned inside the boombox speaker cones */}
