@@ -54,20 +54,9 @@ export const ProjectsExplorer: React.FC = () => {
       </div>
 
       {/* Main Split */}
-      <div style={{ flex: 1, display: 'flex', minHeight: 0 }}>
+      <div className="explorer-split">
         {/* Classic XP Blue Task Sidebar */}
-        <div
-          style={{
-            width: 175,
-            flexShrink: 0,
-            background: 'linear-gradient(180deg, #7ba2e7 0%, #6375d6 100%)',
-            padding: 10,
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 10,
-            overflowY: 'auto',
-          }}
-        >
+        <div className="explorer-sidebar">
           <div style={{ background: '#d6dff7', borderRadius: '6px 6px 2px 2px', overflow: 'hidden' }}>
             <div
               style={{
@@ -80,7 +69,7 @@ export const ProjectsExplorer: React.FC = () => {
             >
               Project Folders
             </div>
-            <div style={{ padding: 6, display: 'flex', flexDirection: 'column', gap: 2 }}>
+            <div className="explorer-folders-list">
               {CATEGORIES.map((cat) => (
                 <button
                   key={cat}
@@ -110,7 +99,10 @@ export const ProjectsExplorer: React.FC = () => {
             </div>
           </div>
 
-          <div style={{ background: '#d6dff7', borderRadius: '6px 6px 2px 2px', padding: 10, fontSize: 11, color: '#1e3a8a', lineHeight: 1.45 }}>
+          <div
+            className="explorer-tip-card"
+            style={{ background: '#d6dff7', borderRadius: '6px 6px 2px 2px', padding: 10, fontSize: 11, color: '#1e3a8a', lineHeight: 1.45 }}
+          >
             <strong>Tip:</strong> Click any project card to open its full case study, highlights, and links.
           </div>
         </div>

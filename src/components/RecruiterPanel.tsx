@@ -27,6 +27,7 @@ export const RecruiterPanel: React.FC<RecruiterPanelProps> = ({ onClose, onEnter
       <div className="recruiter-modal" onClick={(e) => e.stopPropagation()}>
         {/* Header */}
         <div
+          className="recruiter-header"
           style={{
             padding: '28px 32px',
             background: 'linear-gradient(135deg, #0f2942 0%, #0f5f5a 100%)',
@@ -55,7 +56,11 @@ export const RecruiterPanel: React.FC<RecruiterPanelProps> = ({ onClose, onEnter
             >
               Quick Recruiter View · {PORTFOLIO.owner.availability}
             </div>
-            <h1 id="recruiter-panel-title" style={{ margin: 0, fontSize: 28, fontWeight: 800 }}>
+            <h1
+              id="recruiter-panel-title"
+              className="recruiter-title"
+              style={{ margin: 0, fontSize: 28, fontWeight: 800 }}
+            >
               {PORTFOLIO.owner.name}
             </h1>
             <p style={{ margin: '6px 0 0', fontSize: 14.5, color: '#e2e8f0' }}>
@@ -168,7 +173,10 @@ export const RecruiterPanel: React.FC<RecruiterPanelProps> = ({ onClose, onEnter
           </div>
         </div>
 
-        <div style={{ padding: '24px 32px', display: 'flex', flexDirection: 'column', gap: 24 }}>
+        <div
+          className="recruiter-body"
+          style={{ padding: '24px 32px', display: 'flex', flexDirection: 'column', gap: 24 }}
+        >
           {/* Summary */}
           <p style={{ margin: 0, fontSize: 14.5, lineHeight: 1.65, color: '#334155' }}>
             {PORTFOLIO.owner.summary}

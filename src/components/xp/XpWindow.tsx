@@ -55,12 +55,15 @@ export const XpWindow: React.FC<XpWindowProps> = ({
     dragRef.current = null;
   };
 
+  const isMobile = typeof window !== 'undefined' && window.innerWidth <= 640;
+  const taskbarHeight = isMobile ? 42 : 36;
+
   const style: React.CSSProperties = win.maximized
     ? {
         left: 0,
         top: 0,
         width: '100%',
-        height: 'calc(100% - 36px)',
+        height: `calc(100dvh - ${taskbarHeight}px)`,
         zIndex: win.zIndex,
         borderRadius: 0,
       }
@@ -68,7 +71,7 @@ export const XpWindow: React.FC<XpWindowProps> = ({
         left: win.x,
         top: win.y,
         width: Math.min(win.width, window.innerWidth - 16),
-        height: Math.min(win.height, window.innerHeight - 52),
+        height: Math.min(win.height, window.innerHeight - taskbarHeight - 16),
         zIndex: win.zIndex,
       };
 

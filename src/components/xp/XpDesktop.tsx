@@ -120,6 +120,7 @@ export const XpDesktop: React.FC<XpDesktopProps> = ({
 }) => {
   const [windows, setWindows] = useState<WindowState[]>(() => {
     const meta = APPS.find((a) => a.id === initialApp) || APPS[0];
+    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
     return [
       {
         id: meta.id,
@@ -130,7 +131,7 @@ export const XpDesktop: React.FC<XpDesktopProps> = ({
         height: meta.height,
         zIndex: 10,
         minimized: false,
-        maximized: false,
+        maximized: isMobile,
       },
     ];
   });
@@ -172,6 +173,7 @@ export const XpDesktop: React.FC<XpDesktopProps> = ({
     }
 
     const meta = APPS.find((a) => a.id === id)!;
+    const isMobile = typeof window !== 'undefined' && window.innerWidth <= 768;
     const offset = (windows.length % 5) * 28;
     setWindows((prev) => [
       ...prev,
@@ -184,7 +186,7 @@ export const XpDesktop: React.FC<XpDesktopProps> = ({
         height: meta.height,
         zIndex: nextZ,
         minimized: false,
-        maximized: false,
+        maximized: isMobile,
       },
     ]);
   };
@@ -448,9 +450,10 @@ export const XpDesktop: React.FC<XpDesktopProps> = ({
 
         <div className="xp-tray">
           <button
-            className="xp-tray-icon"
+            className="xp-tray-icon xp-tray-hide-mobile"
             onClick={() => setScanlines((prev) => !prev)}
             title="Toggle CRT Scanlines"
+            aria-label="Toggle CRT scanlines"
           >
             <Tv size={14} opacity={scanlines ? 1 : 0.55} />
           </button>

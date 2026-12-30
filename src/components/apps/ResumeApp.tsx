@@ -39,6 +39,7 @@ export const ResumeApp: React.FC = () => {
       {/* Paper Sheet */}
       <div style={{ flex: 1, overflowY: 'auto', padding: 18 }}>
         <div
+          className="resume-sheet"
           style={{
             maxWidth: 660,
             margin: '0 auto',
