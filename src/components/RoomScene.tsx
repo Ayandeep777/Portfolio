@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Briefcase, Monitor, Sparkles, Volume2, VolumeX, X } from 'lucide-react';
 import { PORTFOLIO } from '../data/portfolioConfig';
-import { PosterItem } from '../types';
 import { synthEngine } from '../utils/synthEngine';
 
 interface RoomSceneProps {
@@ -13,6 +12,14 @@ interface RoomSceneProps {
   onOpenResumeFromRoom: () => void;
 }
 
+interface CollectorCardInfo {
+  title: string;
+  subtitle: string;
+  badge: string;
+  palette: [string, string, string];
+  story: string;
+}
+
 interface Hotspot {
   id: string;
   label: string;
@@ -21,69 +28,150 @@ interface Hotspot {
   top: string;
   width: string;
   height: string;
-  kind: 'monitor' | 'lamp' | 'boombox' | 'mug' | 'lanyard' | 'poster' | 'blinds';
+  kind: 'monitor' | 'lamp' | 'boombox' | 'mug' | 'lanyard' | 'poster' | 'pokemon' | 'hotwheels' | 'figurine';
   posterIndex?: number;
+  info?: CollectorCardInfo;
 }
 
 const HOTSPOTS: Hotspot[] = [
   {
-    id: 'window-blinds',
-    label: 'Window Blinds',
-    ariaLabel: 'Toggle animated window blinds down or up',
-    left: '0.0%',
-    top: '0.0%',
-    width: '9.7%',
-    height: '69.0%',
-    kind: 'blinds',
-  },
-  {
     id: 'crt-monitor',
     label: 'CRT Monitor',
     ariaLabel: `Click to boot ${PORTFOLIO.owner.computerName} Windows XP desktop`,
-    left: '40.3%',
-    top: '47.6%',
-    width: '19.6%',
-    height: '34.4%',
+    left: '41.0%',
+    top: '50.8%',
+    width: '17.8%',
+    height: '32.2%',
     kind: 'monitor',
   },
   {
     id: 'desk-lamp',
     label: 'Desk Lamp',
     ariaLabel: 'Toggle warm desk lamp on or off',
-    left: '19.0%',
-    top: '37.0%',
+    left: '15.8%',
+    top: '41.8%',
     width: '15.8%',
-    height: '42.5%',
+    height: '40.0%',
     kind: 'lamp',
   },
   {
     id: 'coffee-mug',
     label: 'Coffee Mug',
     ariaLabel: 'Inspect steaming coffee mug secret',
-    left: '14.9%',
-    top: '75.5%',
-    width: '6.4%',
-    height: '15.2%',
+    left: '19.6%',
+    top: '80.5%',
+    width: '5.8%',
+    height: '10.6%',
     kind: 'mug',
+  },
+  {
+    id: 'pokemon-cards',
+    label: 'Pokémon Cards',
+    ariaLabel: 'Inspect Charizard, Mew, and Rayquaza holographic trading cards',
+    left: '25.0%',
+    top: '69.5%',
+    width: '13.8%',
+    height: '14.2%',
+    kind: 'pokemon',
+    info: {
+      title: 'Charizard · Mew · Rayquaza',
+      subtitle: 'Holographic Trio Display',
+      badge: 'Collector Set · Desk Stand',
+      palette: ['#c2410c', '#9333ea', '#059669'],
+      story:
+        'Three iconic favorites standing side-by-side under the warm desk lamp — Charizard’s fire power, Mew’s playful curiosity, and Rayquaza’s sky-high ambition.',
+    },
   },
   {
     id: 'boombox',
     label: 'Boombox',
     ariaLabel: 'Toggle cassette boombox lo-fi music',
     left: '65.5%',
-    top: '54.0%',
-    width: '22.8%',
-    height: '31.0%',
+    top: '59.5%',
+    width: '18.2%',
+    height: '23.0%',
     kind: 'boombox',
+  },
+  {
+    id: 'hot-wheels',
+    label: 'Hot Wheels Set',
+    ariaLabel: 'Inspect collector Hot Wheels die-cast sports car display',
+    left: '72.8%',
+    top: '76.5%',
+    width: '15.2%',
+    height: '14.0%',
+    kind: 'hotwheels',
+    info: {
+      title: 'Hot Wheels Trio',
+      subtitle: 'Die-Cast Collector Display',
+      badge: 'Red · Blue · Yellow Edition',
+      palette: ['#dc2626', '#2563eb', '#ca8a04'],
+      story:
+        'A nostalgic shelf-to-desk mini garage: three classic sports cars encased in acrylic — speed, craftsmanship, and pure childhood joy.',
+    },
+  },
+  {
+    id: 'fig-goku',
+    label: 'Goku',
+    ariaLabel: 'Inspect Goku anime figurine',
+    left: '82.0%',
+    top: '14.2%',
+    width: '4.2%',
+    height: '16.5%',
+    kind: 'figurine',
+    info: {
+      title: 'Son Goku',
+      subtitle: 'Dragon Ball · Shelf Figurine',
+      badge: 'Always Push Past Your Limits',
+      palette: ['#ea580c', '#1d4ed8', '#facc15'],
+      story:
+        'The classic reminder to keep training, stay curious, and enjoy the challenge of getting a little bit better every single day.',
+    },
+  },
+  {
+    id: 'fig-luffy',
+    label: 'Luffy',
+    ariaLabel: 'Inspect Luffy anime figurine',
+    left: '86.2%',
+    top: '11.8%',
+    width: '4.2%',
+    height: '18.2%',
+    kind: 'figurine',
+    info: {
+      title: 'Monkey D. Luffy',
+      subtitle: 'One Piece · Shelf Figurine',
+      badge: 'Captain of the Straw Hats',
+      palette: ['#991b1b', '#dc2626', '#facc15'],
+      story:
+        'Big dreams, unstoppable optimism, and building a crew where everyone brings something extraordinary to the table.',
+    },
+  },
+  {
+    id: 'fig-zoro',
+    label: 'Zoro',
+    ariaLabel: 'Inspect Zoro anime figurine',
+    left: '90.4%',
+    top: '11.0%',
+    width: '4.8%',
+    height: '18.8%',
+    kind: 'figurine',
+    info: {
+      title: 'Roronoa Zoro',
+      subtitle: 'One Piece · Shelf Figurine',
+      badge: 'Discipline & Loyalty',
+      palette: ['#064e3b', '#059669', '#84cc16'],
+      story:
+        'Pure grit, quiet focus, and relentless follow-through — the kind of consistency that ships meaningful projects.',
+    },
   },
   {
     id: 'poster-0',
     label: PORTFOLIO.posters[0].title,
     ariaLabel: `Open poster story: ${PORTFOLIO.posters[0].title}`,
-    left: '30.6%',
-    top: '13.0%',
-    width: '11.7%',
-    height: '27.6%',
+    left: '30.2%',
+    top: '17.5%',
+    width: '11.8%',
+    height: '28.0%',
     kind: 'poster',
     posterIndex: 0,
   },
@@ -91,10 +179,10 @@ const HOTSPOTS: Hotspot[] = [
     id: 'poster-1',
     label: PORTFOLIO.posters[1].title,
     ariaLabel: `Open poster story: ${PORTFOLIO.posters[1].title}`,
-    left: '44.1%',
-    top: '13.0%',
-    width: '11.7%',
-    height: '27.6%',
+    left: '44.0%',
+    top: '17.5%',
+    width: '11.8%',
+    height: '28.0%',
     kind: 'poster',
     posterIndex: 1,
   },
@@ -102,10 +190,10 @@ const HOTSPOTS: Hotspot[] = [
     id: 'poster-2',
     label: PORTFOLIO.posters[2].title,
     ariaLabel: `Open poster story: ${PORTFOLIO.posters[2].title}`,
-    left: '57.6%',
-    top: '13.0%',
-    width: '11.7%',
-    height: '27.6%',
+    left: '57.8%',
+    top: '17.5%',
+    width: '11.8%',
+    height: '28.0%',
     kind: 'poster',
     posterIndex: 2,
   },
@@ -114,36 +202,11 @@ const HOTSPOTS: Hotspot[] = [
     label: 'Lanyard',
     ariaLabel: 'Open résumé from hanging lanyard badge',
     left: '91.2%',
-    top: '20.5%',
+    top: '41.0%',
     width: '5.5%',
-    height: '42.5%',
+    height: '39.5%',
     kind: 'lanyard',
   },
-];
-
-// Arching fairy/string lights: start above window -> swoop in half-circles over posters -> end at plants
-const STRING_LIGHTS = [
-  { x: 11.5, y: 12.2 },
-  { x: 14.5, y: 14.4 },
-  { x: 18.0, y: 15.6 },
-  { x: 21.8, y: 15.6 },
-  { x: 25.4, y: 14.2 },
-  { x: 28.4, y: 11.8 },
-  { x: 31.6, y: 9.0 },
-  { x: 35.8, y: 9.9 },
-  { x: 40.0, y: 9.8 },
-  { x: 43.2, y: 8.6 },
-  { x: 46.8, y: 10.0 },
-  { x: 50.8, y: 10.4 },
-  { x: 54.4, y: 9.4 },
-  { x: 58.0, y: 9.8 },
-  { x: 62.0, y: 10.4 },
-  { x: 66.2, y: 9.6 },
-  { x: 69.8, y: 11.8 },
-  { x: 73.2, y: 14.6 },
-  { x: 76.6, y: 17.6 },
-  { x: 79.6, y: 20.6 },
-  { x: 82.4, y: 22.8 },
 ];
 
 // Keep gentle ambient dust motes strictly off the CRT monitor screen
@@ -166,9 +229,8 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
   onOpenResumeFromRoom,
 }) => {
   const [lampOn, setLampOn] = useState(true);
-  const [blindsClosed, setBlindsClosed] = useState(false);
   const [musicPlaying, setMusicPlaying] = useState(synthEngine.isPlaying());
-  const [activePoster, setActivePoster] = useState<PosterItem | null>(null);
+  const [activeCard, setActiveCard] = useState<CollectorCardInfo | null>(null);
   const [zooming, setZooming] = useState(false);
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
@@ -197,13 +259,13 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === 'Escape' && activePoster) {
-        setActivePoster(null);
+      if (e.key === 'Escape' && activeCard) {
+        setActiveCard(null);
       }
     };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
-  }, [activePoster]);
+  }, [activeCard]);
 
   const triggerBoot = () => {
     if (zooming) return;
@@ -229,11 +291,6 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
         synthEngine.playChime('click');
         onDiscoverSecret('lamp', 'Desk Lamp Toggled');
         break;
-      case 'blinds':
-        setBlindsClosed((prev) => !prev);
-        synthEngine.playChime('click');
-        onDiscoverSecret('blinds', 'Window Blinds Pulled');
-        break;
       case 'boombox': {
         const track = synthEngine.getCurrentTrack() || PORTFOLIO.playlist[0];
         synthEngine.toggle(track);
@@ -249,10 +306,38 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
         onDiscoverSecret('lanyard', 'Conference Badge Inspected');
         onOpenResumeFromRoom();
         break;
+      case 'pokemon':
+        if (spot.info) {
+          synthEngine.playChime('click');
+          setActiveCard(spot.info);
+          onDiscoverSecret('pokemon', 'Holographic Pokémon Cards Found');
+        }
+        break;
+      case 'hotwheels':
+        if (spot.info) {
+          synthEngine.playChime('click');
+          setActiveCard(spot.info);
+          onDiscoverSecret('hotwheels', 'Hot Wheels Collector Set Found');
+        }
+        break;
+      case 'figurine':
+        if (spot.info) {
+          synthEngine.playChime('click');
+          setActiveCard(spot.info);
+          onDiscoverSecret('figurines', 'Anime Shelf Figurines Found');
+        }
+        break;
       case 'poster':
         if (spot.posterIndex !== undefined) {
+          const p = PORTFOLIO.posters[spot.posterIndex];
           synthEngine.playChime('click');
-          setActivePoster(PORTFOLIO.posters[spot.posterIndex]);
+          setActiveCard({
+            title: p.title,
+            subtitle: p.subtitle,
+            badge: `Edition ${p.year}`,
+            palette: p.palette,
+            story: p.story,
+          });
           onDiscoverSecret('poster', 'Wall Poster Story Unlocked');
         }
         break;
@@ -299,54 +384,12 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
       >
         <img
           src="./images/room-dusk.jpg"
-          alt="Cozy photorealistic dusk bedroom desk with vintage CRT monitor, warm desk lamp, cassette boombox, coffee mug, framed posters, and hanging conference lanyard"
+          alt="Cozy photorealistic dusk bedroom desk with vintage CRT monitor, warm string lights, framed posters including Luffy and Digital Sunset, Goku/Luffy/Zoro figurines, Charizard/Mew/Rayquaza Pokémon cards, Hot Wheels display, boombox, coffee mug, and hanging lanyard"
           className="photo-room-img"
           fetchPriority="high"
           decoding="async"
           draggable={false}
         />
-
-        {/* Animated Venetian Window Shade / Blinds (click window to toggle down/up) */}
-        <div
-          className={`window-shade-overlay ${blindsClosed ? 'shade-closed' : 'shade-open'}`}
-          aria-hidden="true"
-        >
-          <div className="window-shade-slats" />
-          <div className="window-shade-bar" />
-        </div>
-
-        {/* Soft dusk shadow cast from window when shade is pulled down */}
-        <div
-          className={`window-shade-dim ${blindsClosed ? 'shade-closed' : ''}`}
-          aria-hidden="true"
-        />
-
-        {/* Warm arching fairy/string lights above the window, over posters, ending at the plants */}
-        <div className="string-lights-layer" aria-hidden="true">
-          <svg
-            viewBox="0 0 100 56.25"
-            preserveAspectRatio="none"
-            className="string-lights-wire"
-          >
-            <path
-              d="M 10.2 6.8 Q 19.5 11.4 29.0 6.4 Q 36.2 4.2 43.2 4.8 Q 50.2 6.4 56.6 5.0 Q 63.2 6.6 69.8 6.6 Q 76.2 10.0 82.8 12.8"
-              fill="none"
-              stroke="rgba(22, 26, 40, 0.72)"
-              strokeWidth="0.16"
-            />
-          </svg>
-          {STRING_LIGHTS.map((bulb, i) => (
-            <span
-              key={i}
-              className={`string-bulb ${lampOn ? '' : 'dim-room'}`}
-              style={{
-                left: `${bulb.x}%`,
-                top: `${bulb.y}%`,
-                animationDelay: `${-(i * 0.42)}s`,
-              }}
-            />
-          ))}
-        </div>
 
         {/* Lamp-off realistic moody darkness overlay (keeps CRT monitor glowing in the dark!) */}
         <div
@@ -357,7 +400,7 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
         {/* Warm flickering lamp halo when ON */}
         {lampOn && <div className="photo-lamp-halo" aria-hidden="true" />}
 
-        {/* Clean subtle phosphor edge glow around the CRT monitor (no distracting lines across screen) */}
+        {/* Clean subtle phosphor edge glow around the CRT monitor */}
         <div className="photo-crt-glow" aria-hidden="true" />
 
         {/* Live subtle speaker pulse rings tightly aligned inside the boombox speaker cones */}
@@ -365,12 +408,12 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
           <>
             <div
               className="boombox-pulse"
-              style={{ left: '70.1%', top: '72.8%' }}
+              style={{ left: '68.2%', top: '72.5%' }}
               aria-hidden="true"
             />
             <div
               className="boombox-pulse"
-              style={{ left: '82.8%', top: '74.2%', animationDelay: '0.2s' }}
+              style={{ left: '77.8%', top: '73.2%', animationDelay: '0.2s' }}
               aria-hidden="true"
             />
           </>
@@ -381,7 +424,7 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
           <span>{stickyNoteText}</span>
         </div>
 
-        {/* Floating dust motes in the dusk window & lamp light */}
+        {/* Gentle ambient dust motes away from the CRT screen */}
         <div className="photo-dust-layer" aria-hidden="true">
           {DUST_MOTES.map((m) => (
             <span
@@ -399,7 +442,7 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
           ))}
         </div>
 
-        {/* Calibrated, keyboard-accessible interactive hotspots */}
+        {/* Calibrated, invisible interactive hotspots */}
         {!zooming &&
           HOTSPOTS.map((spot) => (
             <button
@@ -492,18 +535,16 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
         </div>
       </div>
 
-      {/* Bottom hint bar */}
+      {/* Bottom hint bar (hidden on mobile so visitors explore secrets themselves) */}
       {!zooming && (
         <div className="room-hint-bar">
           <span>
-            Click the <strong>CRT Monitor</strong> to boot {PORTFOLIO.owner.computerName} · Explore the{' '}
-            <strong>lamp</strong>, <strong>boombox</strong>, <strong>posters</strong>, <strong>mug</strong> &{' '}
-            <strong>lanyard</strong>
+            Click the <strong>CRT Monitor</strong> to boot {PORTFOLIO.owner.computerName} · Explore the room for hidden collectibles &amp; secrets
           </span>
         </div>
       )}
 
-      {/* Hover Tooltip */}
+      {/* Clean hover name label (no box) */}
       {hoveredLabel && !zooming && (
         <div className="room-tooltip" role="tooltip" style={{ left: cursorPos.x, top: cursorPos.y }}>
           {hoveredLabel}
@@ -513,14 +554,14 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
       {/* Boot zoom flash into CRT screen */}
       {zooming && <div className="crt-boot-flash" aria-hidden="true" />}
 
-      {/* Poster Story Modal */}
-      {activePoster && (
+      {/* Poster & Collector Story Modal */}
+      {activeCard && (
         <div
           className="overlay-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-label={`Poster story: ${activePoster.title}`}
-          onClick={() => setActivePoster(null)}
+          aria-label={`Story: ${activeCard.title}`}
+          onClick={() => setActiveCard(null)}
         >
           <div
             onClick={(e) => e.stopPropagation()}
@@ -535,15 +576,15 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
           >
             <div
               style={{
-                padding: '44px 28px',
-                background: `linear-gradient(135deg, ${activePoster.palette[0]}, ${activePoster.palette[1]}, ${activePoster.palette[2]})`,
+                padding: '42px 28px',
+                background: `linear-gradient(135deg, ${activeCard.palette[0]}, ${activeCard.palette[1]}, ${activeCard.palette[2]})`,
                 position: 'relative',
                 textAlign: 'center',
               }}
             >
               <button
-                onClick={() => setActivePoster(null)}
-                aria-label="Close poster story"
+                onClick={() => setActiveCard(null)}
+                aria-label="Close card story"
                 style={{
                   position: 'absolute',
                   top: 12,
@@ -562,16 +603,16 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
               >
                 <X size={16} aria-hidden="true" />
               </button>
-              <div style={{ fontSize: 12, letterSpacing: 2, opacity: 0.9, marginBottom: 8 }}>
-                {activePoster.subtitle}
+              <div style={{ fontSize: 12, letterSpacing: 1.8, opacity: 0.92, marginBottom: 8 }}>
+                {activeCard.subtitle}
               </div>
-              <h2 style={{ margin: 0, fontSize: 28, fontWeight: 800, color: '#fff' }}>
-                {activePoster.title}
+              <h2 style={{ margin: 0, fontSize: 26, fontWeight: 800, color: '#fff' }}>
+                {activeCard.title}
               </h2>
             </div>
             <div style={{ padding: 24, color: '#e2e8f0', lineHeight: 1.6, fontSize: 14 }}>
-              <p style={{ margin: '0 0 14px' }}>{activePoster.story}</p>
-              <div style={{ fontSize: 12, color: '#94a3b8' }}>Edition Year: {activePoster.year}</div>
+              <p style={{ margin: '0 0 14px' }}>{activeCard.story}</p>
+              <div style={{ fontSize: 12, color: '#94a3b8' }}>{activeCard.badge}</div>
             </div>
           </div>
         </div>

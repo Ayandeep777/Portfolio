@@ -376,5 +376,5 @@ export const PORTFOLIO = {
     },
   ] as GuestbookEntry[],
 
-  secretsTotal: 6,
+  secretsTotal: 8,
 };

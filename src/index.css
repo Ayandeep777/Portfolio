@@ -115,7 +115,7 @@ button {
 .photo-room-stage {
   position: relative;
   flex-shrink: 0;
-  transform-origin: 50.1% 62.2%;
+  transform-origin: 49.9% 64.7%;
   transition: transform 0.25s ease-out;
   will-change: transform;
 }
@@ -161,7 +161,7 @@ button {
 .photo-lamp-overlay.lamp-off {
   opacity: 1;
   background: radial-gradient(
-    ellipse 20% 24% at 50% 62%,
+    ellipse 18% 23% at 49.9% 64.7%,
     rgba(10, 14, 34, 0.08) 0%,
     rgba(7, 10, 26, 0.68) 46%,
     rgba(5, 8, 22, 0.84) 100%
@@ -170,10 +170,10 @@ button {
 
 .photo-lamp-halo {
   position: absolute;
-  left: 30.8%;
-  top: 50.5%;
-  width: 30%;
-  height: 46%;
+  left: 27.8%;
+  top: 55.0%;
+  width: 28%;
+  height: 44%;
   transform: translate(-50%, -30%);
   pointer-events: none;
   background: radial-gradient(
@@ -194,83 +194,6 @@ button {
   50% {
     opacity: 1;
   }
-}
-
-/* Interactive Animated Window Blinds / Shade — perspective-aligned to the real window frame */
-.window-shade-overlay {
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 9.7%;
-  height: 70.5%;
-  overflow: hidden;
-  pointer-events: none;
-  z-index: 3;
-  clip-path: polygon(0% 0%, 100% 0%, 100% 90.5%, 0% 99.5%);
-}
-
-.window-shade-slats {
-  width: 115%;
-  height: 115%;
-  margin-left: -4%;
-  margin-top: -6%;
-  background: repeating-linear-gradient(
-    -7deg,
-    rgba(195, 198, 206, 0.88) 0px,
-    rgba(165, 168, 178, 0.9) 5px,
-    rgba(65, 68, 82, 0.92) 7px,
-    rgba(32, 36, 48, 0.95) 11px
-  );
-  box-shadow: inset -14px 0 22px rgba(0, 0, 0, 0.48);
-  transform-origin: top left;
-  transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.window-shade-overlay.shade-open .window-shade-slats {
-  transform: translateY(-94%);
-}
-
-.window-shade-overlay.shade-closed .window-shade-slats {
-  transform: translateY(0%);
-}
-
-.window-shade-bar {
-  position: absolute;
-  left: -4%;
-  right: -4%;
-  height: 8px;
-  background: linear-gradient(180deg, #9ca3af 0%, #4b5563 100%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
-  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.5);
-  transform: rotate(-7deg);
-  transition: top 0.8s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.window-shade-overlay.shade-open .window-shade-bar {
-  top: -12px;
-}
-
-.window-shade-overlay.shade-closed .window-shade-bar {
-  top: calc(93% - 8px);
-}
-
-.window-shade-dim {
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 0.85s ease;
-  background: linear-gradient(
-    90deg,
-    rgba(6, 9, 24, 0.48) 0%,
-    rgba(6, 9, 24, 0.22) 22%,
-    rgba(6, 9, 24, 0) 45%
-  );
-}
-
-.window-shade-dim.shade-closed {
-  opacity: 1;
 }
 
 /* Arching Half-Circle Fairy / String Lights (above window -> over posters -> plants) */
@@ -321,10 +244,10 @@ button {
 
 .photo-crt-glow {
   position: absolute;
-  left: 42.3%;
-  top: 51.3%;
-  width: 15.6%;
-  height: 21.8%;
+  left: 42.9%;
+  top: 54.4%;
+  width: 14.0%;
+  height: 20.6%;
   pointer-events: none;
   border-radius: 6%;
   box-shadow: 0 0 34px rgba(72, 168, 255, 0.22);
@@ -332,13 +255,13 @@ button {
 
 .photo-sticky-note {
   position: absolute;
-  left: 56.6%;
-  top: 49.4%;
+  left: 55.6%;
+  top: 52.4%;
   padding: 5px 7px;
   background: linear-gradient(160deg, #fef08a 0%, #fde047 100%);
   color: #1e293b;
   font-family: 'Inter', system-ui, sans-serif;
-  font-size: clamp(7px, 0.65vw, 11px);
+  font-size: clamp(7px, 0.62vw, 10.5px);
   font-weight: 700;
   line-height: 1.2;
   white-space: pre-line;
@@ -350,8 +273,8 @@ button {
 
 .boombox-pulse {
   position: absolute;
-  width: 5.0%;
-  height: 9.0%;
+  width: 4.1%;
+  height: 7.4%;
   transform: translate(-50%, -50%);
   border-radius: 50%;
   border: 1.5px solid rgba(74, 222, 128, 0.58);
