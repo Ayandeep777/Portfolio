@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import {
+  Blocks,
   Bomb,
   Briefcase,
   FileText,
@@ -24,6 +25,7 @@ import { ResumeApp } from '../apps/ResumeApp';
 import { WinampPlayer } from '../apps/WinampPlayer';
 import { MinesweeperApp } from '../apps/MinesweeperApp';
 import { SnakeApp } from '../apps/SnakeApp';
+import { TetrisApp } from '../apps/TetrisApp';
 import { NotepadApp } from '../apps/NotepadApp';
 import { GuestbookApp } from '../apps/GuestbookApp';
 
@@ -88,6 +90,15 @@ const APPS: AppMeta[] = [
     width: 400,
     height: 465,
     icon: (s) => <Gamepad2 size={s} color="#fff" />,
+  },
+  {
+    id: 'tetris',
+    label: 'Tetris.exe',
+    windowTitle: 'Retro Tetris — Arcade',
+    color: 'linear-gradient(135deg, #06b6d4, #0369a1)',
+    width: 360,
+    height: 470,
+    icon: (s) => <Blocks size={s} color="#fff" />,
   },
   {
     id: 'notepad',
@@ -243,6 +254,8 @@ export const XpDesktop: React.FC<XpDesktopProps> = ({
         return <MinesweeperApp />;
       case 'snake':
         return <SnakeApp />;
+      case 'tetris':
+        return <TetrisApp />;
       case 'notepad':
         return <NotepadApp />;
       case 'guestbook':

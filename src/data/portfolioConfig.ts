@@ -300,30 +300,30 @@ export const PORTFOLIO = {
   posters: [
     {
       id: 'poster-retro',
-      title: 'DIGITAL SUNSET 04',
+      title: 'DIGITAL SUNSET',
       subtitle: 'Dusk Sessions · Edition 2026',
       year: '2026',
       palette: ['#1e1b4b', '#db2777', '#fbbf24'],
       story:
-        'Inspired by late-night coding sessions under a warm desk lamp while vaporwave loops hum softly from a corner boombox.',
+        'Inspired by late-night coding and analytics sessions under a warm desk lamp while synthwave loops hum softly from the boombox.',
+    },
+    {
+      id: 'poster-luffy',
+      title: 'LUFFY · ONE PIECE',
+      subtitle: 'Straw Hat Spirit · Grand Line',
+      year: '2026',
+      palette: ['#7f1d1d', '#ea580c', '#facc15'],
+      story:
+        'A tribute to chasing ambitious dreams with relentless optimism, loyal teammates, and curiosity for what lies beyond the horizon.',
     },
     {
       id: 'poster-xp',
-      title: 'BLISS // REBOOT',
-      subtitle: 'Nostalgia as an Interface',
+      title: 'CALM HORIZON',
+      subtitle: 'Focus & Clarity',
       year: '2026',
-      palette: ['#1d4ed8', '#38bdf8', '#4ade80'],
+      palette: ['#0c4a6e', '#0284c7', '#2dd4bf'],
       story:
-        'A tribute to the era when operating systems had personality, clear affordances, and a tiny bit of magic in every button press.',
-    },
-    {
-      id: 'poster-build',
-      title: 'SHIP IT.',
-      subtitle: 'Analytics Meets Craft',
-      year: '2026',
-      palette: ['#0f172a', '#f97316', '#fde047'],
-      story:
-        'From traffic-signal AI models to interactive 3D worlds — building things people can click, explore, and remember.',
+        'Minimalist blue-teal horizon reminding you to zoom out, think clearly, and build things people genuinely enjoy using.',
     },
   ] as PosterItem[],
 

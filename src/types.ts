@@ -4,6 +4,7 @@ export type AppId =
   | 'winamp'
   | 'minesweeper'
   | 'snake'
+  | 'tetris'
   | 'notepad'
   | 'guestbook';
 

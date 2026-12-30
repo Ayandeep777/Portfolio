@@ -492,14 +492,7 @@ button {
   }
 
   .room-hint-bar {
-    font-size: 11px;
-    padding: 8px 14px;
-    bottom: max(12px, env(safe-area-inset-bottom));
-    max-width: calc(100vw - 20px);
-    white-space: normal;
-    text-align: center;
-    line-height: 1.35;
-    border-radius: 14px;
+    display: none;
   }
 
   .overlay-backdrop {
