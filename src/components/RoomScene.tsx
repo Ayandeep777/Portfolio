@@ -32,8 +32,8 @@ const HOTSPOTS: Hotspot[] = [
     ariaLabel: 'Toggle animated window blinds down or up',
     left: '0.0%',
     top: '0.0%',
-    width: '10.6%',
-    height: '67.5%',
+    width: '9.7%',
+    height: '69.0%',
     kind: 'blinds',
   },
   {
