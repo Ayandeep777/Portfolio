@@ -232,6 +232,7 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
   const [musicPlaying, setMusicPlaying] = useState(synthEngine.isPlaying());
   const [activeCard, setActiveCard] = useState<CollectorCardInfo | null>(null);
   const [zooming, setZooming] = useState(false);
+  const [hintPhase, setHintPhase] = useState<'visible' | 'fading' | 'gone'>('visible');
   const [hoveredLabel, setHoveredLabel] = useState<string | null>(null);
   const [cursorPos, setCursorPos] = useState({ x: 0, y: 0 });
   const [parallax, setParallax] = useState({ x: 0, y: 0 });
@@ -244,6 +245,15 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
 
   useEffect(() => {
     return synthEngine.subscribe((s) => setMusicPlaying(s.playing));
+  }, []);
+
+  useEffect(() => {
+    const fadeTimer = window.setTimeout(() => setHintPhase('fading'), 59000);
+    const hideTimer = window.setTimeout(() => setHintPhase('gone'), 60000);
+    return () => {
+      window.clearTimeout(fadeTimer);
+      window.clearTimeout(hideTimer);
+    };
   }, []);
 
   useEffect(() => {
@@ -535,9 +545,9 @@ export const RoomScene: React.FC<RoomSceneProps> = ({
         </div>
       </div>
 
-      {/* Bottom hint bar (hidden on mobile so visitors explore secrets themselves) */}
-      {!zooming && (
-        <div className="room-hint-bar">
+      {/* Bottom hint bar — fades out after 1 minute (and hidden on mobile) */}
+      {!zooming && hintPhase !== 'gone' && (
+        <div className={`room-hint-bar ${hintPhase === 'fading' ? 'hint-fading' : ''}`}>
           <span>
             Click the <strong>CRT Monitor</strong> to boot {PORTFOLIO.owner.computerName} · Explore the room for hidden collectibles &amp; secrets
           </span>

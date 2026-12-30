@@ -21,10 +21,16 @@ export default function App() {
   const [recruiterOpen, setRecruiterOpen] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
   const [companyName] = useState<string | null>(() => parseCompanyFromPath());
+  const validSecretSet = new Set<string>(PORTFOLIO.secretIds);
   const [secretsFound, setSecretsFound] = useState<string[]>(() => {
     try {
       const saved = localStorage.getItem(SECRETS_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
+      if (!saved) return [];
+      const parsed: unknown = JSON.parse(saved);
+      if (!Array.isArray(parsed)) return [];
+      const cleaned = parsed.filter((id): id is string => typeof id === 'string' && validSecretSet.has(id));
+      localStorage.setItem(SECRETS_STORAGE_KEY, JSON.stringify(cleaned));
+      return cleaned;
     } catch {
       return [];
     }

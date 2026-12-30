@@ -376,5 +376,7 @@ export const PORTFOLIO = {
     },
   ] as GuestbookEntry[],
 
+  secretIds: ['lamp', 'boombox', 'mug', 'poster', 'lanyard', 'pokemon', 'hotwheels', 'figurines'] as const,
+
   secretsTotal: 8,
 };
